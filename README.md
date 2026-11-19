@@ -21,6 +21,7 @@ The notebooks are stored with their outputs, so they can be read on GitHub witho
 | 1. The Galerkin method | [PDF](slides/chapter01.pdf), [HTML](slides/chapter01.html) |
 | 2. The finite element method | [PDF](slides/chapter02.pdf), [HTML](slides/chapter02.html) |
 | 3. Minimum potential energy | [PDF](slides/chapter03.pdf), [HTML](slides/chapter03.html) |
+| 4. Stress and failure | [PDF](slides/chapter04.pdf), [HTML](slides/chapter04.html) |
 
 The PDFs can be read on GitHub; the HTML decks are for presenting (they work offline after cloning; `slides/lib`
 bundles reveal.js, MathJax and the fonts with their licenses).
@@ -35,7 +36,7 @@ The FEniCS scripts there produce the numbers in the solutions.
 ## Examples
 
 Larger examples are in [examples](examples): [a suspension bridge](examples/bridge) in 3D under its own weight,
-with a film of the total potential energy falling to its minimum (to chapter 3).
+with a film of the total potential energy falling to its minimum (to chapter 3) and its equivalent stresses (to chapter 4).
 
 ## Running the notebooks with Docker
 
@@ -54,6 +55,9 @@ The first start downloads the image (about 1.2 GB). Then open the URL printed at
 in a browser and click a notebook; stop the server with Ctrl-C. `--user` makes the plots and sound files the notebooks
 write belong to you, not root. If port 8888 is taken, use for example `-p 8899:8888` and replace 8888 by 8899 in the
 URL.
+
+`./batch.sh` runs the same command; `./batch.sh 8899` uses port 8899. The container is removed when the server
+stops, while the notebooks and your changes to them stay in the folder.
 
 ## Running the notebooks on Debian or Ubuntu, without Docker
 
