@@ -17,6 +17,14 @@ carry the deck. The displacements are drawn at true scale.
 |---|---|
 | ![The surface of the tetrahedral mesh of the bridge](bridge_mesh.png) | ![The bridge in equilibrium; the strain energy density is highest in the cables](bridge_energy_density.png) |
 
+For chapter 4, the same equilibrium coloured by three equivalent stresses, on one colour scale. The cables and
+hangers are in tension, so all three are high there; the towers and piers are compressed, which Tresca and von Mises
+show and Rankine does not.
+
+| Tresca stress | von Mises stress | Rankine: the largest principal stress |
+|---|---|---|
+| ![The bridge coloured by the Tresca stress: high in the cables and hangers, lower in the towers](bridge_tresca.png) | ![The bridge coloured by the von Mises stress: high in the cables and hangers, lower in the towers](bridge_von_mises.png) | ![The bridge coloured by the largest principal stress: high in the cables and hangers, near zero in the towers](bridge_rankine.png) |
+
 The numbers: 16 426 nodes, 54 830 tetrahedra and 49 278 unknowns; E = 1000, ν = 0.3 and ρg = 0.3 as in
 chapter 3. The deck sinks by 0.51 at midspan (the main span is 12 long), and Π(u) = −Ψ(u) = −0.354.
 
@@ -25,7 +33,7 @@ chapter 3. The deck sinks by 0.51 at midspan (the main span is 12 long), and Π(
 | File | |
 |---|---|
 | [bridge_mesh.py](bridge_mesh.py) | builds the bridge from simple solids with Gmsh and writes the mesh `bridge.xml.gz` |
-| [bridge.py](bridge.py) | reads the mesh, solves with FEniCS and writes the two pictures and the film |
+| [bridge.py](bridge.py) | reads the mesh, solves with FEniCS and writes the five pictures and the film |
 
 ## Running
 

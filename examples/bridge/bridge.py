@@ -2,12 +2,15 @@
 #
 # The bridge of bridge_mesh.py under its own weight, as a problem of linear elasticity in 3D, solved as in
 # chapter 3: write down the total potential energy, let derivative produce the variational formulation, solve.
-# The script writes three pictures:
+# The script writes six pictures:
 #
 #   bridge_mesh.png             the mesh
 #   bridge_energy_density.png   the bridge in equilibrium, coloured by the strain energy density
 #   bridge_minimum_energy.gif   the displacement grows from zero to the equilibrium displacement,
 #                               and the total potential energy falls to its minimum
+#   bridge_von_mises.png        the bridge in equilibrium, coloured by the von Mises stress (chapter 4)
+#   bridge_tresca.png           the same, coloured by the Tresca stress sigma_1 - sigma_3 (chapter 4)
+#   bridge_rankine.png          the same, coloured by the largest principal stress (Rankine, chapter 4)
 #
 #   python3 bridge.py        (in this folder; needs legacy FEniCS and matplotlib)
 from fenics import *
@@ -16,7 +19,7 @@ import matplotlib
 matplotlib.use('Agg')
 from matplotlib import pyplot
 from matplotlib.cm import ScalarMappable
-from matplotlib.colors import ListedColormap, PowerNorm, to_rgba
+from matplotlib.colors import ListedColormap, Normalize, PowerNorm, to_rgba
 from mpl_toolkits.mplot3d.art3d import Poly3DCollection
 from PIL import Image
 
@@ -103,8 +106,9 @@ def new_view(figure, shift=0.0, zoom=1.08):
     ax.add_collection3d(Poly3DCollection([water], facecolors='#dde8ef', edgecolors='none', zorder=0))
     return ax
 
-def draw_bridge(ax, xi, values=None, mesh_lines=False):
-    # the surface displaced by xi*u; values: strain energy density per triangle, or None for a plain surface
+def draw_bridge(ax, xi, values=None, mesh_lines=False, norm=None):
+    # the surface displaced by xi*u; values: strain energy density per triangle (or another quantity with its
+    # colour scale norm), or None for a plain surface
     P = (X + xi*U)[triangle]
     normal = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
     normal /= np.linalg.norm(normal, axis=1)[:, None]
@@ -113,17 +117,18 @@ def draw_bridge(ax, xi, values=None, mesh_lines=False):
     if values is None:
         rgba = np.tile(to_rgba('#f3e7d8'), (len(P), 1))
     else:
-        rgba = colours(scale(values))
+        rgba = colours((scale if norm is None else norm)(values))
     rgba[:, :3] *= shade[:, None]
     edges = '#1d243340' if mesh_lines else rgba[front]
     surface_3d = Poly3DCollection(P[front], facecolors=rgba[front], edgecolors=edges, linewidths=0.3, zorder=1)
     ax.add_collection3d(surface_3d)
     return surface_3d
 
-def colour_bar(figure, position):
+def colour_bar(figure, position, norm=None, label='strain energy density'):
     cax = figure.add_axes(position)
-    bar = figure.colorbar(ScalarMappable(norm=scale, cmap=colours), cax=cax, orientation='horizontal', extend='max')
-    bar.set_label('strain energy density', fontsize=11)
+    bar = figure.colorbar(ScalarMappable(norm=scale if norm is None else norm, cmap=colours), cax=cax,
+                          orientation='horizontal', extend='max')
+    bar.set_label(label, fontsize=11)
     bar.outline.set_visible(False)
 
 # ---------------------------------------------------------------- picture 1: the mesh
@@ -185,3 +190,46 @@ palette = sample.quantize(colors=256, method=2)       # method 2: fast octree
 frames = [frame.quantize(palette=palette, dither=0) for frame in frames]
 frames[0].save('bridge_minimum_energy.gif', save_all=True, append_images=frames[1:],
                duration=[800] + [70]*(steps - 2) + [3000], loop=0)
+
+# ---------------------------------------------------------------- pictures 3 and 4: equivalent stresses (chapter 4)
+# With linear elements the stress is constant in each tetrahedron: its principal stresses are the eigenvalues.
+T0 = TensorFunctionSpace(mesh, 'DG', 0)
+stress = project(kappa*tr(epsilon(u))*Identity(3) + 2*G*dev(epsilon(u)), T0)
+cell_dofs = np.array([T0.dofmap().cell_dofs(c) for c in range(mesh.num_cells())])
+S = stress.vector().get_local()[cell_dofs].reshape(-1, 3, 3)
+s3, s2, s1 = np.linalg.eigvalsh(0.5*(S + S.transpose(0, 2, 1))).T          # ascending order
+cell_values = {'von Mises': np.sqrt(0.5*((s1 - s2)**2 + (s2 - s3)**2 + (s3 - s1)**2)), 'Tresca': s1 - s3,
+               'Rankine': s1}
+
+midpoints = np.array([c.midpoint().array() for c in cells(mesh)])
+for name, values in cell_values.items():
+    k = np.argmax(values)
+    print("largest %s stress %.2f at (%.2f, %.2f, %.2f), 99th percentile %.2f"
+          % (name, values[k], *midpoints[k], np.percentile(values, 99)))
+
+D0 = FunctionSpace(mesh, 'DG', 0)
+D0_dof = np.array([D0.dofmap().cell_dofs(c)[0] for c in range(mesh.num_cells())])
+P1 = FunctionSpace(mesh, 'Lagrange', 1)
+
+def on_triangles(values):
+    # cell values smoothed to the nodes, then one value per triangle of the surface (as the energy density)
+    local = np.empty(len(values))
+    local[D0_dof] = values
+    g = Function(D0)
+    g.vector().set_local(local)
+    g.vector().apply('insert')
+    smooth = project(g, P1).compute_vertex_values(mesh)
+    return smooth[node][triangle].mean(axis=1)
+
+on_surface = {name: on_triangles(values) for name, values in cell_values.items()}
+stress_scale = Normalize(vmin=0.0, vmax=np.percentile(on_surface['Tresca'], 99))       # one scale for all three
+for name, filename, title in (('von Mises', 'bridge_von_mises.png', 'von Mises stress, true scale'),
+                              ('Tresca', 'bridge_tresca.png', 'Tresca stress, true scale'),
+                              ('Rankine', 'bridge_rankine.png', 'Rankine: the largest principal stress, true scale')):
+    figure = pyplot.figure(figsize=(12.8, 7.2), dpi=150)       # 1920 x 1080 pixels
+    draw_bridge(new_view(figure), 1.0, np.maximum(on_surface[name], 0.0), norm=stress_scale)
+    colour_bar(figure, [0.70, 0.085, 0.24, 0.022], norm=stress_scale,
+               label='largest principal stress' if name == 'Rankine' else name + ' stress')
+    figure.text(0.03, 0.93, title, fontsize=13)
+    figure.savefig(filename)
+    pyplot.close(figure)
