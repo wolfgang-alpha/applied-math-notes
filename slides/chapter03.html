@@ -1258,7 +1258,7 @@ print(assemble(Pi), assemble(psi(epsilon(u))*dx))
   <aside class="notes">
     The four steps of the chapter. Step 1: the admissible u satisfy the essential boundary conditions. Step 4: u_h is the
     best approximation in the energy norm. The exercises: the free energy of heat conduction, two springs, a bar
-    with Hooke's law in 1D, the stress on a surface and the boundary conditions of a dam, Ritz by hand, the simply
+    with Hooke's law in 1D, the stress on a surface and the boundary conditions of a dam, Ritz by hand on a hanging rope, the simply
     supported beam, and the material constants.
   </aside>
 </section>
@@ -1590,9 +1590,9 @@ print(assemble(Pi), assemble(psi(epsilon(u))*dx))
 <!-- ============================================================ Exercise 5 -->
 <section>
   <p class="kicker">Exercise 5</p>
-  <h2>Ritz by hand: a hanging bar</h2>
+  <h2>A hanging rope</h2>
   <div class="cols" style="grid-template-columns: 250px 1fr; gap: 50px; align-items: center;">
-    <div class="fig"><svg viewBox="0 0 230 320" role="img" aria-label="A bar of length L hanging from the ceiling at x = 0, the coordinate x points down; its own weight rho g A per unit length pulls it down">
+    <div class="fig"><svg viewBox="0 0 230 320" role="img" aria-label="A rope of length L hanging from the ceiling at x = 0, the coordinate x points down; its own weight rho g A per unit length pulls it down">
 <line x1="34" y1="34" x2="150" y2="34" stroke="#2a78d6" stroke-width="3.5"/>
 <line x1="40" y1="34" x2="52" y2="22" stroke="#52514e" stroke-width="1.5"/>
 <line x1="54" y1="34" x2="66" y2="22" stroke="#52514e" stroke-width="1.5"/>
@@ -1602,7 +1602,7 @@ print(assemble(Pi), assemble(psi(epsilon(u))*dx))
 <line x1="110" y1="34" x2="122" y2="22" stroke="#52514e" stroke-width="1.5"/>
 <line x1="124" y1="34" x2="136" y2="22" stroke="#52514e" stroke-width="1.5"/>
 <line x1="138" y1="34" x2="150" y2="22" stroke="#52514e" stroke-width="1.5"/>
-<rect x="92" y="34" width="30" height="226" fill="#ebe9e3" stroke="#1d2433" stroke-width="1.5"/>
+<rect x="100" y="34" width="14" height="226" fill="#ebe9e3" stroke="#1d2433" stroke-width="1.5"/>
 <line x1="68" y1="62" x2="68" y2="84" stroke="#52514e" stroke-width="1.8"/><path d="M68,92 L64,84 L72,84 Z" fill="#52514e"/>
 <line x1="68" y1="116" x2="68" y2="138" stroke="#52514e" stroke-width="1.8"/><path d="M68,146 L64,138 L72,138 Z" fill="#52514e"/>
 <line x1="68" y1="170" x2="68" y2="192" stroke="#52514e" stroke-width="1.8"/><path d="M68,200 L64,192 L72,192 Z" fill="#52514e"/>
@@ -1617,29 +1617,34 @@ print(assemble(Pi), assemble(psi(epsilon(u))*dx))
 <text x="198" y="268" font-size="22" fill="#52514e"><tspan font-style="italic">L</tspan></text>
 </svg></div>
     <div>
-      <p class="small" style="margin-top: 0;">A bar hangs from the ceiling, $u(0) = 0$, and stretches under its own weight
+      <p class="small" style="margin-top: 0;">A rope hangs from the ceiling, $u(0) = 0$, and stretches under its own weight
         $\rho g A$ per unit length:</p>
-      $$\Pi(u) = \int_0^L \tfrac12\, E A\, (u')^2 - \rho g A\, u \; dx$$
+      $$\Pi(u) = \int_0^L \left( \tfrac12\, E A\, (u')^2 - \rho g A\, u \right) \, dx$$
       <ol class="mid">
-        <li>Insert $u_h = c\, x$ and minimize $\Pi$ over $c$.</li>
-        <li>Insert $u_h = c_1 x + c_2 x^2$ and minimize over $c_1$ and $c_2$: a system
-          $\underline{\underline{K}}\, \underline{U} = \underline{F}$.</li>
-        <li>Compare the two minimal energies and the displacements of the lower end. Which $u_h$ solves
-          $-E\, u'' = \rho g$ with $u(0) = 0$ and $u'(L) = 0$?</li>
+        <li>Insert $u_h = c_1 x + c_2 x^2$ and minimize $\Pi$ over $c_1$ and $c_2$: a system
+          $\underline{\underline{K}}\, \underline{U} = \underline{F}$.<br>
+          <span class="note">Hint: evaluate the integral first; then $\Pi(c_1, c_2)$ is a function of two numbers, and
+            $\underline{\underline{K}}$ is its Hessian.</span></li>
+        <li>Is the obtained $u_h$ an analytical solution? If yes, why?</li>
+        <li>How does this method, the Ritz method, differ from the Galerkin method? Compute $K_{11}$ with the Galerkin method,
+          with the basis functions $h_1 = x$ and $h_2 = x^2$.</li>
       </ol>
     </div>
   </div>
   <aside class="notes">
-    Solution. 1: Pi(c) = 1/2 E A L c^2 - 1/2 rho g A L^2 c, a parabola as for the spring; c = rho g L/(2E) and
-    Pi = -1/8 (rho g)^2 A L^3/E.
-    2: Pi(c_1, c_2) = 1/2 E A (c_1^2 L + 2 c_1 c_2 L^2 + 4/3 c_2^2 L^3) - rho g A (c_1 L^2/2 + c_2 L^3/3). The
-    derivatives give the system with the matrix K = E A [[L, L^2], [L^2, 4/3 L^3]], the vector U = (c_1, c_2) and the
-    right-hand side rho g A (L^2/2, L^3/3): c_1 = rho g L/E, c_2 = -rho g/(2E), and Pi = -1/6 (rho g)^2 A L^3/E.
-    3: the larger space gives the lower energy, -1/6 instead of -1/8. The stored energy -Pi is larger: the linear
-    approximation is too stiff. The quadratic u_h = rho g/E (L x - x^2/2) is the exact solution: it solves
-    -E u'' = rho g with u(0) = 0 and the natural condition u'(L) = 0, no force at the lower end.
-    Both give the same displacement of the lower end, rho g L^2/(2E): the linear u_h is the finite element solution with
-    one element, and in 1D it is exact at the nodes (exercise 1 of chapter 1).
+    Solution. 1: Pi(c_1, c_2) = 1/2 E A (c_1^2 L + 2 c_1 c_2 L^2 + 4/3 c_2^2 L^3) - rho g A (c_1 L^2/2 + c_2 L^3/3). Setting
+    the two derivatives to zero gives K U = F with U = (c_1, c_2), the right-hand side F = rho g A (L^2/2, L^3/3) and the
+    Hessian K = E A [[L, L^2], [L^2, 4/3 L^3]] (Pi is quadratic, so its second derivatives are constant). Solution:
+    c_1 = rho g L/E, c_2 = -rho g/(2E), so u_h = rho g/E (L x - x^2/2), and Pi = -1/6 (rho g)^2 A L^3/E.
+    2: Yes. The exact solution solves -E u'' = rho g with u(0) = 0 and the natural condition u'(L) = 0 (no force at the
+    lower end); it is the quadratic rho g/E (L x - x^2/2). It lies in the ansatz space, and Ritz finds the minimizer of
+    Pi over that space, the best approximation in the energy norm: when the exact solution is in the space, the error is
+    zero. u'(L) = 0 was not imposed; it comes out of the minimization. With u_h = c x alone the result would be too stiff.
+    3: Galerkin: u_h = c_1 h_1 + c_2 h_2 with a(u_h, h_i) = L(h_i) for i = 1, 2, where a(u, v) = int E A u' v' dx and
+    L(v) = int rho g A v dx. K_11 = a(h_1, h_1) = int_0^L E A dx = E A L, the same as d^2 Pi/dc_1^2. In general
+    K_ij = a(h_j, h_i) = d^2 Pi/(dc_i dc_j): for a symmetric problem both methods give the same system and the same u_h.
+    The difference is the starting point: Ritz minimizes an energy and needs a functional; Galerkin starts from the weak
+    form and also works without one.
   </aside>
 </section>
 
