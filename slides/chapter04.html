@@ -326,6 +326,246 @@ html.print-pdf .screen-only { display: none !important; }
   </aside>
 </section>
 
+<!-- ============================================================ Ball: pressure on the inner wall -->
+<section>
+  <p class="kicker">Example</p>
+  <h2>A ball under pressure</h2>
+  <div class="cols" style="grid-template-columns: 0.75fr 1.25fr; align-items: center; gap: 32px;">
+    <div class="fig" style="max-width: 420px;"><svg viewBox="0 0 460 350" role="img" aria-label="Upper half of the wall of a ball, cut at the equator: the gas pressure p acts along the normal on the inner surface at the polar angle theta; the lower half pulls the ring of the cut down with sigma_thetatheta">
+<path d="M80,262 A150,150 0 0 1 380,262 Z" fill="#e3eef5"/>
+<path d="M52,262 A178,178 0 0 1 408,262 L380,262 A150,150 0 0 0 80,262 Z" fill="#ebe9e3" stroke="#1d2433" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="34" y1="262" x2="426" y2="262" stroke="#52514e" stroke-width="1.4" stroke-dasharray="6 5"/>
+<line x1="230" y1="262" x2="230" y2="116" stroke="#52514e" stroke-width="1.3" stroke-dasharray="5 4"/>
+<line x1="230.0" y1="82.0" x2="230.0" y2="52.0" stroke="#52514e" stroke-width="1.4"/><path d="M230.0,44.0 L234.0,52.0 L226.0,52.0 Z" fill="#52514e"/>
+<text x="240" y="58" font-size="20" fill="#52514e"><tspan font-style="italic">z</tspan></text>
+<line x1="134.4" y1="236.4" x2="95.7" y2="226.0" stroke="#eb6834" stroke-width="2.2"/><path d="M87.0,223.7 L96.9,221.7 L94.6,230.4 Z" fill="#eb6834"/>
+<line x1="160.0" y1="192.0" x2="131.7" y2="163.7" stroke="#eb6834" stroke-width="2.2"/><path d="M125.3,157.3 L134.9,160.5 L128.5,166.9 Z" fill="#eb6834"/>
+<line x1="204.4" y1="166.4" x2="194.0" y2="127.7" stroke="#eb6834" stroke-width="2.2"/><path d="M191.7,119.0 L198.4,126.6 L189.7,128.9 Z" fill="#eb6834"/>
+<line x1="255.6" y1="166.4" x2="266.0" y2="127.7" stroke="#eb6834" stroke-width="2.2"/><path d="M268.3,119.0 L270.3,128.9 L261.6,126.6 Z" fill="#eb6834"/>
+<line x1="300.0" y1="192.0" x2="328.3" y2="163.7" stroke="#eb6834" stroke-width="2.2"/><path d="M334.7,157.3 L331.5,166.9 L325.1,160.5 Z" fill="#eb6834"/>
+<line x1="325.6" y1="236.4" x2="364.3" y2="226.0" stroke="#eb6834" stroke-width="2.2"/><path d="M373.0,223.7 L365.4,230.4 L363.1,221.7 Z" fill="#eb6834"/>
+<text x="289.5" y="208.5" font-size="22" fill="#eb6834" text-anchor="middle"><tspan font-style="italic">p</tspan></text>
+<line x1="230" y1="262" x2="305.0" y2="132.1" stroke="#1d2433" stroke-width="1.4"/>
+<path d="M230.0,216.0 A46,46 0 0 1 253.0,222.2" fill="none" stroke="#1d2433" stroke-width="1.4"/>
+<text x="246.0" y="209.1" font-size="21" fill="#1d2433" text-anchor="middle">θ</text>
+<text x="296.5" y="185.1" font-size="21" fill="#1d2433" text-anchor="middle"><tspan font-style="italic">a</tspan></text>
+<line x1="230.0" y1="262.0" x2="82.8" y2="177.0" stroke="#52514e" stroke-width="1.4"/><path d="M75.8,173.0 L84.8,173.5 L80.8,180.5 Z" fill="#52514e"/>
+<text x="148.9" y="207.5" font-size="21" fill="#52514e" text-anchor="middle"><tspan font-style="italic">b</tspan></text>
+<line x1="66.0" y1="265.0" x2="66.0" y2="305.0" stroke="#1d2433" stroke-width="2.2"/><path d="M66.0,314.0 L61.5,305.0 L70.5,305.0 Z" fill="#1d2433"/>
+<text x="54.0" y="342" font-size="22" fill="#1d2433" text-anchor="start"><tspan font-style="italic">σ</tspan><tspan font-size="72%" dy="5">θθ</tspan><tspan dy="-5"> </tspan></text>
+<line x1="394.0" y1="265.0" x2="394.0" y2="305.0" stroke="#1d2433" stroke-width="2.2"/><path d="M394.0,314.0 L389.5,305.0 L398.5,305.0 Z" fill="#1d2433"/>
+<text x="382.0" y="342" font-size="22" fill="#1d2433" text-anchor="start"><tspan font-style="italic">σ</tspan><tspan font-size="72%" dy="5">θθ</tspan><tspan dy="-5"> </tspan></text>
+</svg></div>
+    <div>
+      <p class="small" style="margin-top: 0;">Cut the wall at the equator. On the upper half, the gas pushes on the inner wall
+        $r = a$ with $p$ along the normal, vertically $p \cos\theta$. With $dA = a^2 \sin\theta \, d\theta\, d\varphi$
+        and $\int_0^{\pi/2} \cos\theta \sin\theta \, d\theta = \tfrac12$:</p>
+      $$F_z = \int_0^{2\pi}\!\!\int_0^{\pi/2} p\, \cos\theta \; a^2 \sin\theta \; d\theta\, d\varphi = p\, \pi a^2$$
+      <p class="small">The lower half holds it with $\sigma_{\theta\theta}$ on the ring $a &lt; r &lt; b$ of the cut,
+        $dA = r\, dr\, d\varphi$:</p>
+      $$p\, \pi a^2 = \int_0^{2\pi}\!\!\int_a^b \sigma_{\theta\theta}(r) \; r\, dr\, d\varphi = 2\pi \int_a^b \sigma_{\theta\theta}\, r\, dr$$
+    </div>
+  </div>
+  <div class="card key" style="margin-top: 0.3em; display: grid; grid-template-columns: auto 1fr; gap: 30px; align-items: center;">
+    <div>$$\bar\sigma = \frac{p\, a^2}{(b - a)(b + a)} \approx \frac{p\, r}{2t}$$</div>
+    <p class="small" style="margin: 0;">The mean stress on the ring: $\bar\sigma\, \pi (b^2 - a^2) = 2\pi \int_a^b
+      \sigma_{\theta\theta}\, r\, dr$. Thin wall: $t = b - a$, $a \approx b \approx r$. Only equilibrium, no material law.
+      $r = 105\,\text{mm}$, $t = 2\,\text{mm}$: $\bar\sigma \approx 26\, p$.</p>
+  </div>
+  <aside class="notes">
+    Spherical coordinates: polar angle theta from the z axis, azimuth phi. On the inner surface the normal is e_r and the
+    gas pushes with p e_r; the horizontal parts cancel by symmetry, the vertical part is p cos theta. The surface
+    element of the sphere of radius a is a^2 sin theta dtheta dphi; the integral of cos theta sin theta from 0 to pi/2
+    is 1/2. So the gas pushes the upper half up with p pi a^2: the pressure times the area of the flat disc it covers.
+    On the cut the outward normal of the upper half is e_theta (pointing down at the equator), so the lower half pulls
+    with sigma_thetatheta; sigma_rr acts on spherical surfaces and does not appear. The ring a &lt; r &lt; b is
+    integrated in polar coordinates. Exact so far; the approximation is only b + a = 2r, a = r, with a relative error
+    of order t/r. By symmetry every cut through the centre gives the same: the wall is stretched equally in every
+    direction along it. The same cut on a pipe gives the boiler formulas p r / t around and p r / (2t) along the axis.
+  </aside>
+</section>
+
+<!-- ============================================================ Ball: the ODE across the wall -->
+<section>
+  <p class="kicker">Example</p>
+  <h2>Across the wall: an ODE for $\sigma_{rr}$</h2>
+  <p class="small" style="margin: 0;">By symmetry the stress in the wall is $\sigma_{rr}(r)$ across and
+    $\sigma_{\theta\theta}(r) = \sigma_{\varphi\varphi}(r)$ along it, without shear. The radial part of
+    $\operatorname{div} \sigma = 0$, the gas inside and the free surface outside give:</p>
+  <div class="card key" style="margin-top: 0.4em;">
+    $$\frac{d\sigma_{rr}}{dr} + \frac{2}{r} \left(\sigma_{rr} - \sigma_{\theta\theta}\right) = 0 \quad \text{for } a &lt; r &lt; b,
+      \qquad \sigma_{rr}(a) = -p, \quad \sigma_{rr}(b) = 0$$
+  </div>
+  <div class="cols" style="margin-top: 18px; align-items: stretch;">
+    <div class="card">
+      <h3>1. Integrate: the force balance</h3>
+      <p class="small">Multiply by $r^2$: $\;(r^2 \sigma_{rr})' = 2 r\, \sigma_{\theta\theta}$. From $a$ to $b$:</p>
+      $$\underbrace{b^2 \sigma_{rr}(b)}_{0} - \underbrace{a^2 \sigma_{rr}(a)}_{-p\, a^2} = 2 \int_a^b \sigma_{\theta\theta}\, r\, dr$$
+      <p class="small" style="margin-bottom: 0;">the balance of the half ball, so $\bar\sigma \approx p\, r / (2t)$.</p>
+    </div>
+    <div class="card">
+      <h3>2. Monotone: the bound</h3>
+      <p class="small">$\sigma_{rr}' = \frac{2}{r} (\sigma_{\theta\theta} - \sigma_{rr}) &gt; 0$ while the wall is stretched,
+        so $\sigma_{rr}$ grows from $-p$ to $0$:</p>
+      $$-p \le \sigma_{rr} \le 0, \qquad \frac{|\sigma_{rr}|}{\bar\sigma} \le \frac{2t}{r}$$
+      <p class="small" style="margin-bottom: 0;">For the ball 4 %: across the wall almost nothing.</p>
+    </div>
+  </div>
+  <p class="note" style="margin-top: 0.6em;">One equation for two unknowns: equilibrium alone does not fix $\sigma_{rr}$ and
+    $\sigma_{\theta\theta}$. Hooke's law does (next slide).</p>
+  <aside class="notes">
+    The ODE is the radial component of div sigma = 0 in spherical coordinates for sigma = sigma_rr e_r e_r^T +
+    sigma_thetatheta (e_theta e_theta^T + e_phi e_phi^T). Without that formula: the balance of the previous slide for
+    the shell between a and r, cut at the equator, reads p pi a^2 + sigma_rr(r) pi r^2 = 2 pi int_a^r sigma_thetatheta
+    rho drho (the outer surface r now carries sigma_rr instead of zero); differentiating in r gives
+    (r^2 sigma_rr)' = 2 r sigma_thetatheta, the ODE times r^2. Boundary conditions: sigma n = -p n on the inside with
+    n = -e_r gives sigma_rr = -p; the outside is free. Step 1 integrates the ODE back to the balance with r = b.
+    Step 2 needs sigma_thetatheta &gt; sigma_rr, which the exact solution on the next slide confirms. The ratio is the
+    same argument as plane stress in a thin plate: the stress normal to a thin wall is bounded by the surface loads,
+    the stress along it is the load magnified by r/t.
+  </aside>
+</section>
+
+<!-- ============================================================ Ball: the exact solution -->
+<section>
+  <p class="kicker">Example</p>
+  <h2>The exact solution</h2>
+  <div class="cols" style="grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 36px;">
+    <div>
+      <p class="small" style="margin-top: 0;">Hooke's law with $u = u(r)\, e_r$: $\;\varepsilon_{rr} = u'$,
+        $\varepsilon_{\theta\theta} = \varepsilon_{\varphi\varphi} = u / r$. Inserted into the ODE:
+        $(\lambda + 2\mu)\, (\operatorname{div} u)' = 0$, so the trace is constant:</p>
+      $$\sigma_{rr} + 2\sigma_{\theta\theta} = \operatorname{tr}\sigma = 3c$$
+      <p class="small">The ODE becomes $(\sigma_{rr} - c)' = -\frac{3}{r}\, (\sigma_{rr} - c)$, so $\sigma_{rr} = c + D / r^3$.
+        The boundary conditions give</p>
+      $$\begin{aligned} \sigma_{rr} &amp;= c \left(1 - \frac{b^3}{r^3}\right), \\
+        \sigma_{\theta\theta} &amp;= c \left(1 + \frac{b^3}{2 r^3}\right), \qquad c = \frac{p\, a^3}{b^3 - a^3} . \end{aligned}$$
+    </div>
+    <div class="fig" style="max-width: 440px;"><svg viewBox="0 0 460 330" role="img" aria-label="Stresses across the wall of a ball with t = r/10, exact solution: the tangential stress is about 5 p everywhere, the radial stress goes from minus p inside to zero outside">
+<rect x="110.0" y="30" width="260.0" height="262" fill="#f3f2ee"/>
+<text x="240.0" y="24" font-size="17" fill="#52514e" text-anchor="middle">wall, <tspan font-style="italic">t</tspan> = <tspan font-style="italic">r</tspan> / 10</text>
+<line x1="70.0" y1="292.0" x2="421.0" y2="292.0" stroke="#52514e" stroke-width="1.6"/><path d="M430.0,292.0 L421.0,296.5 L421.0,287.5 Z" fill="#52514e"/>
+<line x1="70.0" y1="292.0" x2="70.0" y2="31.0" stroke="#52514e" stroke-width="1.6"/><path d="M70.0,22.0 L74.5,31.0 L65.5,31.0 Z" fill="#52514e"/>
+<text x="428" y="318" font-size="21" fill="#52514e" text-anchor="end"><tspan font-style="italic">r</tspan></text>
+<line x1="70" y1="236" x2="420" y2="236" stroke="#c3c2b7" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="64" y1="236" x2="70" y2="236" stroke="#52514e" stroke-width="1.4"/>
+<text x="58" y="243" font-size="19" fill="#52514e" text-anchor="end">0</text>
+<line x1="64" y1="272" x2="70" y2="272" stroke="#52514e" stroke-width="1.4"/>
+<text x="58" y="279" font-size="19" fill="#52514e" text-anchor="end">−<tspan font-style="italic">p</tspan></text>
+<line x1="64" y1="56" x2="70" y2="56" stroke="#52514e" stroke-width="1.4"/>
+<text x="58" y="63" font-size="19" fill="#52514e" text-anchor="end">5<tspan font-style="italic">p</tspan></text>
+<text x="110.0" y="318" font-size="17" fill="#52514e" text-anchor="middle">inside</text>
+<text x="370.0" y="318" font-size="17" fill="#52514e" text-anchor="middle">outside</text>
+<polyline points="110.0,54.9 116.5,55.4 123.0,55.9 129.5,56.5 136.0,57.0 142.5,57.5 149.0,58.0 155.5,58.5 162.0,59.0 168.5,59.5 175.0,60.0 181.5,60.5 188.0,61.0 194.5,61.5 201.0,62.0 207.5,62.4 214.0,62.9 220.5,63.4 227.0,63.8 233.5,64.3 240.0,64.7 246.5,65.2 253.0,65.6 259.5,66.0 266.0,66.5 272.5,66.9 279.0,67.3 285.5,67.7 292.0,68.2 298.5,68.6 305.0,69.0 311.5,69.4 318.0,69.8 324.5,70.2 331.0,70.6 337.5,71.0 344.0,71.3 350.5,71.7 357.0,72.1 363.5,72.5 370.0,72.9" fill="none" stroke="#1d2433" stroke-width="3"/>
+<polyline points="110.0,272.0 116.5,270.9 123.0,269.9 129.5,268.8 136.0,267.7 142.5,266.7 149.0,265.7 155.5,264.7 162.0,263.7 168.5,262.7 175.0,261.7 181.5,260.7 188.0,259.7 194.5,258.8 201.0,257.8 207.5,256.9 214.0,255.9 220.5,255.0 227.0,254.1 233.5,253.2 240.0,252.3 246.5,251.4 253.0,250.5 259.5,249.6 266.0,248.8 272.5,247.9 279.0,247.1 285.5,246.2 292.0,245.4 298.5,244.6 305.0,243.8 311.5,243.0 318.0,242.2 324.5,241.4 331.0,240.6 337.5,239.8 344.0,239.0 350.5,238.3 357.0,237.5 363.5,236.7 370.0,236.0" fill="none" stroke="#eb6834" stroke-width="3"/>
+<text x="382.0" y="80.8580060422963" font-size="22" fill="#1d2433" text-anchor="start"><tspan font-style="italic">σ</tspan><tspan font-size="72%" dy="5">θθ</tspan><tspan dy="-5"> </tspan></text>
+<text x="382.0" y="230.0" font-size="22" fill="#eb6834" text-anchor="start"><tspan font-style="italic">σ</tspan><tspan font-size="72%" dy="5">rr</tspan><tspan dy="-5"> </tspan></text>
+</svg></div>
+  </div>
+  <div class="card key" style="margin-top: 0.3em;">
+    <p class="small" style="margin: 0;">Thin wall, $b^3 - a^3 \approx 3 a^2 t$: $\;c \approx p\, a / (3t)$, so
+      $\sigma_{\theta\theta} = p\, r / (2t) + O(p)$ and $\sigma_{\theta\theta} &gt; \sigma_{rr}$. $E$ and $\nu$ drop out.</p>
+  </div>
+  <aside class="notes">
+    sigma_rr = lambda div u + 2 mu u', sigma_thetatheta = lambda div u + 2 mu u / r, div u = u' + 2u/r. In the ODE:
+    lambda (div u)' + 2 mu (u'' + 2u'/r - 2u/r^2) = 0, and the bracket is (div u)' again. So div u is constant,
+    u = A r + B / r^2, and tr sigma = 3 kappa div u is constant. With sigma_thetatheta = (3c - sigma_rr)/2 the ODE
+    is linear of first order in sigma_rr - c. sigma_rr(b) = 0 gives D = -c b^3, sigma_rr(a) = -p gives c. sigma_rr +
+    2 sigma_thetatheta constant means sigma_thetatheta drops by exactly p/2 across the wall. The figure: t = r/10,
+    sigma_thetatheta from 5.0 p to 4.5 p, sigma_rr from -p to 0. For the ball 2t/r = 0.04. The stresses do not depend
+    on E and nu; the displacement does.
+  </aside>
+</section>
+
+<!-- ============================================================ Gummy bear: tension test -->
+<section>
+  <p class="kicker">Example</p>
+  <h2>A tension test with a gummy bear</h2>
+  <div class="cols" style="grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 36px;">
+    <div>
+      <img src="img/gummy_bear_test.jpg" alt="A gummy bear tied between two strings, pulled with a spring scale along a ruler"
+        style="width: 100%; max-width: 100%; max-height: none; display: block; margin: 0; border-radius: 12px;">
+      <p class="note" style="margin: 0.4em 0 0;">A spring scale (up to 3 kg) and a ruler. The bear: length $l_0 = 10\,\text{mm}$,
+        cross section $A = 30\,\text{mm}^2$.</p>
+    </div>
+    <div class="fig"><svg viewBox="0 0 460 300" role="img" aria-label="Measured stress over strain of a gummy bear: almost a straight line with the slope E = 0.2 MPa up to the strain 4.5, where it tears at 0.8 MPa">
+<line x1="70.0" y1="262.0" x2="431.0" y2="262.0" stroke="#52514e" stroke-width="1.6"/><path d="M440.0,262.0 L431.0,266.5 L431.0,257.5 Z" fill="#52514e"/>
+<line x1="70.0" y1="262.0" x2="70.0" y2="31.0" stroke="#52514e" stroke-width="1.6"/><path d="M70.0,22.0 L74.5,31.0 L65.5,31.0 Z" fill="#52514e"/>
+<text x="438" y="248" font-size="20" fill="#52514e" text-anchor="end"><tspan font-style="italic">ε</tspan> = Δ<tspan font-style="italic">l</tspan> / <tspan font-style="italic">l</tspan><tspan font-size="72%" dy="5">0</tspan></text>
+<text x="84" y="30" font-size="20" fill="#52514e"><tspan font-style="italic">σ</tspan> = <tspan font-style="italic">F</tspan> / <tspan font-style="italic">A</tspan>  in MPa</text>
+<line x1="142" y1="262" x2="142" y2="268" stroke="#52514e" stroke-width="1.4"/>
+<text x="142" y="288" font-size="18" fill="#52514e" text-anchor="middle">1</text>
+<line x1="214" y1="262" x2="214" y2="268" stroke="#52514e" stroke-width="1.4"/>
+<text x="214" y="288" font-size="18" fill="#52514e" text-anchor="middle">2</text>
+<line x1="286" y1="262" x2="286" y2="268" stroke="#52514e" stroke-width="1.4"/>
+<text x="286" y="288" font-size="18" fill="#52514e" text-anchor="middle">3</text>
+<line x1="358" y1="262" x2="358" y2="268" stroke="#52514e" stroke-width="1.4"/>
+<text x="358" y="288" font-size="18" fill="#52514e" text-anchor="middle">4</text>
+<line x1="64" y1="162.0" x2="70" y2="162.0" stroke="#52514e" stroke-width="1.4"/>
+<text x="58" y="168.0" font-size="18" fill="#52514e" text-anchor="end">0.4</text>
+<line x1="64" y1="62.0" x2="70" y2="62.0" stroke="#52514e" stroke-width="1.4"/>
+<text x="58" y="68.0" font-size="18" fill="#52514e" text-anchor="end">0.8</text>
+<line x1="70" y1="262" x2="408.40000000000003" y2="26.99999999999997" stroke="#898781" stroke-width="1.6" stroke-dasharray="6 5"/>
+<text x="239.20000000000002" y="132.5" font-size="19" fill="#52514e" text-anchor="end"><tspan font-style="italic">E</tspan> ≈ 0.2 MPa</text>
+<circle cx="142.0" cy="212.9" r="5.5" fill="#1d2433"/>
+<circle cx="214.0" cy="168.0" r="5.5" fill="#1d2433"/>
+<circle cx="286.0" cy="123.0" r="5.5" fill="#1d2433"/>
+<circle cx="358.0" cy="90.3" r="5.5" fill="#1d2433"/>
+<path d="M387.0,50.6 l14,14 M401.0,50.6 l-14,14" stroke="#1a7a4c" stroke-width="2.8"/>
+<line x1="70" y1="57.6" x2="384.0" y2="57.6" stroke="#c3c2b7" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="380.0" y="43.6" font-size="20" fill="#1a7a4c" text-anchor="end">tears: <tspan font-style="italic">σ</tspan><tspan font-size="72%" dy="5">f</tspan><tspan dy="-5"> </tspan>≈ 0.8 MPa</text>
+</svg></div>
+  </div>
+  <div class="card key" style="margin-top: 0.5em;">
+    <p class="small" style="margin: 0;">$E \approx 0.2\,\text{MPa}$ (steel: 210 000 MPa), $\sigma_f \approx 0.8\,\text{MPa}$, and
+      $\nu \approx 0.5$ like rubber. The bear stretches to 5.5 times its length and then tears, without yielding.</p>
+  </div>
+  <aside class="notes">
+    Measurements: 0.6, 1.15, 1.7, 2.1 and 2.5 kg stretch the bear by 10, 20, 30, 40 and 45 mm, so the forces are
+    5.89, 11.28, 16.68, 20.6 and 24.53 N and the stresses F/A 0.20, 0.38, 0.56, 0.69 and 0.82 MPa (force over the
+    original cross section). E = 0.2 MPa is the slope over these large strains; the last step is steeper (0.26 MPa),
+    the bear stiffens before it tears. A gummy bear is a gel of gelatine and sugar: it behaves like rubber, elastic up
+    to very large strains, nearly incompressible, and it tears instead of flowing. In the sense of the failure theories
+    it is brittle. The small-strain range was not measured.
+  </aside>
+</section>
+
+<!-- ============================================================ Gummy bear: volleyball -->
+<section>
+  <p class="kicker">Example</p>
+  <h2>A gummy-bear volleyball</h2>
+  <div class="cols" style="grid-template-columns: 0.9fr 1.1fr; align-items: stretch;">
+    <div class="card rk">
+      <p class="theory">Rankine · brittle</p>
+      <p class="small">The wall tears when the largest tension reaches the strength $\sigma_f$:</p>
+      $$\frac{p\, r}{2t} = \sigma_f \quad\Longrightarrow\quad p_{max} = \frac{2\, t\, \sigma_f}{r}$$
+    </div>
+    <div class="card">
+      <p class="small" style="margin-top: 0;">Volleyball size $r = 105\,\text{mm}$, a gummy wall $t = 2\,\text{mm}$:</p>
+      $$p_{max} = \frac{2 \cdot 2 \cdot 0.8}{105}\, \text{MPa} \approx 0.03\, \text{MPa}$$
+      <p class="small" style="margin-bottom: 0;">That is 0.3 bar, the pressure of a real volleyball: the gummy ball bursts at
+        match pressure.</p>
+    </div>
+  </div>
+  <ul class="small" style="margin-top: 0.8em;">
+    <li>$E$ is not needed: the stress follows from equilibrium alone, the strength from the tension test.</li>
+    <li>Careful: at $\sigma_f$ the wall would stretch by $\varepsilon = (1 - \nu)\, \sigma_f / E \approx 200\,\%$. Linear
+      elasticity is for small strains: a real gummy ball blows up like a balloon first.</li>
+  </ul>
+  <aside class="notes">
+    In the wall sigma_1 = sigma_2 = p r/(2t) and sigma_3 = sigma_rr between -p and 0. Rankine: sigma_1 = sigma_f.
+    Tresca would give sigma_1 - sigma_3 = p r/(2t) + p, practically the same: for equibiaxial tension the failure
+    theories agree. The volleyball rules ask for 0.30 to 0.325 kg/cm^2, that is 0.29 to 0.32 bar above the air pressure.
+    A real volleyball carries the pressure with a layer of wound nylon thread under the synthetic leather, with a butyl
+    rubber bladder inside. Strain in the wall from Hooke's law with sigma_rr = 0: eps = (sigma - nu sigma)/E.
+    The balloon: equilibrium p r/(2t) = sigma holds for any material, but with the radius and thickness of the inflated
+    ball; r grows and t shrinks, so the wall stress grows faster than the pressure. A rubber-like (neo-Hookean) ball
+    fitted to the measurements (G = 0.14 MPa) has a pressure maximum of about 1.24 G t/r = 0.03 bar at a stretch of 1.38;
+    above it the ball keeps growing without more pressure, like a balloon that gets easier to blow up, until it bursts.
+    So 0.3 bar is the estimate of linear elasticity, and the real gummy ball would give up much earlier.
+  </aside>
+</section>
+
 <!-- ============================================================ Stress on a plane -->
 <section>
   <p class="kicker">Theory</p>
