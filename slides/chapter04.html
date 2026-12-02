@@ -333,7 +333,7 @@ html.print-pdf .screen-only { display: none !important; }
   <div class="cols" style="grid-template-columns: 1.15fr 0.85fr; align-items: center; gap: 30px;">
     <div>
       <p class="small" style="margin-top: 0;">Cut the body through a point by a plane with the unit normal $n$. The force per unit
-        area on the cut is the <strong>traction</strong> (chapter 3, exercise 4)</p>
+        area on the cut is the <strong>traction</strong> (exercise 1)</p>
       <div class="eq-big">$$t = \sigma\, n$$</div>
       <p class="small" style="margin: 0;">It splits into the <strong>normal stress</strong> and the <strong class="shear">shear
         stress</strong>:</p>
@@ -362,7 +362,7 @@ html.print-pdf .screen-only { display: none !important; }
   <aside class="notes">
     The stress tensor is the linear map from the normal of a plane to the force per unit area on it. The normal part
     pulls the two sides of the cut apart (or pushes them together if negative), the shear part makes them slide.
-    Bar example from exercise 4 of chapter 3: n = (1, 1)/sqrt 2 gives sigma n = (s, 0)/sqrt 2, normal part s/2, shear
+    Bar example from exercise 1: n = (1, 1)/sqrt 2 gives sigma n = (s, 0)/sqrt 2, normal part s/2, shear
     part s/2. Question for the next slides: on which planes is the normal stress largest, and where is the shear zero?
   </aside>
 </section>
@@ -694,7 +694,7 @@ html.print-pdf .screen-only { display: none !important; }
     the largest shear stress reaches its value in the tension test, sigma_y/2; times two gives sigma_1 - sigma_3.
     Tresca uses only a difference of principal stresses, so the pressure drops out; Rankine depends on it. Same
     stress, two materials: pure shear (tau, 0, -tau) breaks chalk at tau = sigma_f (Rankine) and makes steel yield at
-    tau = sigma_y/2 (Tresca), exercise 2.
+    tau = sigma_y/2 (Tresca), exercise 3.
   </aside>
 </section>
 
@@ -749,7 +749,7 @@ html.print-pdf .screen-only { display: none !important; }
     Rankine: |sigma_1| and |sigma_2| at most 1, a square. Tresca: the largest difference of (sigma_1, sigma_2, 0), so in
     the first and third quadrant the larger of |sigma_1|, |sigma_2|, in the second and fourth |sigma_1 - sigma_2|: a
     hexagon. Von Mises: sigma_1^2 - sigma_1 sigma_2 + sigma_2^2 = 1, an ellipse through the six corners of the hexagon.
-    The largest gap is in pure shear (exercise 2). In 3D the Tresca and von Mises surfaces are a hexagonal prism and a
+    The largest gap is in pure shear (exercise 3). In 3D the Tresca and von Mises surfaces are a hexagonal prism and a
     circular cylinder around the hydrostatic axis sigma_1 = sigma_2 = sigma_3: they are open in that direction.
   </aside>
 </section>
@@ -786,7 +786,7 @@ html.print-pdf .screen-only { display: none !important; }
     Equibiaxial tension (a balloon, a pressure vessel wall): all three give sigma, the corner of the hexagon.
     Hydrostatic tension is the only state of the table where Rankine predicts failure and the others do not: a crack can
     open, but no plane slips. Rocks deep in the earth are under huge pressure and do not fail. Pure shear is missing
-    on purpose: exercise 2.
+    on purpose: exercise 3.
   </aside>
 </section>
 -->
@@ -1239,14 +1239,130 @@ plot(rankine(u))
   <aside class="notes">
     The invariants explain why step 3 depends on the principal stresses only, and the split into hydrostatic part and
     deviator explains why Tresca ignores the pressure. A safety factor of 2 means the load can double before
-    the material yields. The exercises: principal stresses and equivalent stresses of a given tensor, and Rankine and
+    the material yields. The exercises: the stress on a surface and the boundary conditions of a dam, principal stresses and equivalent stresses of a given tensor, and Rankine and
     Tresca for simple stress states.
   </aside>
 </section>
 
-<!-- ============================================================ Exercise 1 -->
+<!-- ============================================================ Exercise 1, item 1 -->
 <section>
   <p class="kicker">Exercise 1</p>
+  <h2>Stress: the force on a surface</h2>
+  <div class="cols" style="grid-template-columns: 1.3fr 1fr; align-items: center;">
+    <div>
+      <p class="small" style="margin-top: 0;">The stress $\sigma$ is a linear map: on a surface with the unit normal $n$, the force
+        per unit area is $\sigma n$.</p>
+      <ol class="mid">
+        <li>Compute $\sigma n$
+          <ol style="list-style-type: lower-alpha; margin-top: 0.3em;">
+            <li>for a bar under tension, $\sigma = \begin{pmatrix} s & 0 \\ 0 & 0 \end{pmatrix}$, with $n = (1, 0)$,
+              $n = (0, 1)$ and $n = (1, 1) / \sqrt2$;</li>
+            <li>for water at rest, $\sigma = -p\, I$ with the pressure $p$, and any $n$. In which direction does the water
+              push on a wall?</li>
+          </ol></li>
+      </ol>
+    </div>
+    <div class="fig"><svg viewBox="0 0 540 250" role="img" aria-label="A bar pulled at both ends with the stress s; three surfaces with their unit normals: a cross section with n = (1, 0), the lateral face with n = (0, 1), and a cut under 45 degrees with n = (1, 1)/sqrt 2">
+<rect x="110" y="80" width="320" height="90" fill="#ebe9e3" stroke="#1d2433" stroke-width="1.5"/>
+<line x1="104" y1="100" x2="59" y2="100" stroke="#eb6834" stroke-width="2.2"/><path d="M50,100 L59,95.5 L59,104.5 Z" fill="#eb6834"/>
+<line x1="436" y1="100" x2="481" y2="100" stroke="#eb6834" stroke-width="2.2"/><path d="M490,100 L481,104.5 L481,95.5 Z" fill="#eb6834"/>
+<line x1="104" y1="125" x2="59" y2="125" stroke="#eb6834" stroke-width="2.2"/><path d="M50,125 L59,120.5 L59,129.5 Z" fill="#eb6834"/>
+<line x1="436" y1="125" x2="481" y2="125" stroke="#eb6834" stroke-width="2.2"/><path d="M490,125 L481,129.5 L481,120.5 Z" fill="#eb6834"/>
+<line x1="104" y1="150" x2="59" y2="150" stroke="#eb6834" stroke-width="2.2"/><path d="M50,150 L59,145.5 L59,154.5 Z" fill="#eb6834"/>
+<line x1="436" y1="150" x2="481" y2="150" stroke="#eb6834" stroke-width="2.2"/><path d="M490,150 L481,154.5 L481,145.5 Z" fill="#eb6834"/>
+<text x="40" y="132" font-size="22" fill="#1d2433" text-anchor="end"><tspan font-style="italic">s</tspan></text>
+<text x="500" y="132" font-size="22" fill="#1d2433"><tspan font-style="italic">s</tspan></text>
+<line x1="190" y1="80" x2="190" y2="170" stroke="#52514e" stroke-width="1.6" stroke-dasharray="6 5"/>
+<line x1="190" y1="125" x2="225" y2="125" stroke="#1d2433" stroke-width="2.2"/><path d="M234,125 L225,129.5 L225,120.5 Z" fill="#1d2433"/>
+<text x="212" y="114" font-size="20" fill="#1d2433" text-anchor="middle"><tspan font-style="italic">n</tspan></text>
+<text x="190" y="200" font-size="20" fill="#52514e" text-anchor="middle">(1, 0)</text>
+<line x1="270" y1="80" x2="270" y2="45" stroke="#1d2433" stroke-width="2.2"/><path d="M270,36 L274.5,45 L265.5,45 Z" fill="#1d2433"/>
+<text x="282" y="56" font-size="20" fill="#1d2433"><tspan font-style="italic">n</tspan></text>
+<text x="270" y="24" font-size="20" fill="#52514e" text-anchor="middle">(0, 1)</text>
+<line x1="310" y1="80" x2="400" y2="170" stroke="#52514e" stroke-width="1.6" stroke-dasharray="6 5"/>
+<line x1="355" y1="125" x2="379.6" y2="100.4" stroke="#1d2433" stroke-width="2.2"/><path d="M386,94 L382.8,103.5 L376.5,97.2 Z" fill="#1d2433"/>
+<text x="394" y="116" font-size="20" fill="#1d2433"><tspan font-style="italic">n</tspan></text>
+<text x="372" y="200" font-size="20" fill="#52514e" text-anchor="middle">(1, 1)/√2</text>
+<line x1="44" y1="236" x2="76" y2="236" stroke="#52514e" stroke-width="1.5"/><path d="M84,236 L76,240 L76,232 Z" fill="#52514e"/>
+<line x1="44" y1="236" x2="44" y2="204" stroke="#52514e" stroke-width="1.5"/><path d="M44,196 L48,204 L40,204 Z" fill="#52514e"/>
+<text x="92" y="242" font-size="18" fill="#52514e"><tspan font-style="italic">x</tspan></text>
+<text x="38" y="190" font-size="18" fill="#52514e" text-anchor="end"><tspan font-style="italic">y</tspan></text>
+</svg></div>
+  </div>
+  <aside class="notes">
+    Solution of item 1. a) n = (1, 0): sigma n = (s, 0), the cross section is pulled along its normal with s.
+    n = (0, 1): sigma n = 0, the lateral faces are free. n = (1, 1)/sqrt 2: sigma n = (s, 0)/sqrt 2, which is not
+    parallel to n: the part along n is sigma n . n = s/2, the part within the surface has the size s/2, a shear.
+    b) sigma n = -p n for every n: the water pushes against every surface along its normal, with the same strength in
+    all directions. This is the boundary condition on the water side of the dam on the next slide.
+  </aside>
+</section>
+
+<!-- ============================================================ Exercise 1, items 2 and 3 -->
+<section>
+  <p class="kicker">Exercise 1, items 2 and 3</p>
+  <h2>Linear elasticity: a dam</h2>
+  <div class="cols" style="grid-template-columns: 1.5fr 1fr; gap: 30px;">
+    <div>
+      <p class="small" style="margin: 0;">Find $u$ such that, for all $v$,</p>
+      <div class="mid">
+      $$\int_\Omega \sigma(u) : \varepsilon(v) \; dx = \int_\Omega f \cdot v \; dx + \int_{\partial\Omega} T \cdot v \; ds ,$$
+      $$\varepsilon(u) = \tfrac12 \left(\nabla u + \nabla u^T\right), \qquad \sigma(u) = \lambda\, (\operatorname{tr}\varepsilon)\, I + 2\mu\, \varepsilon .$$
+      </div>
+      <p class="note" style="margin-top: 0;">$T = \sigma n$: traction on the boundary; $f$: body force.</p>
+      <p class="small">Hydrostatic pressure of the water at the depth $x$: $\; g(x) = \rho\, g\, x$.</p>
+      <ol class="mid" start="2">
+        <li>Which of $\Gamma_W$, $\Gamma_R$, $\Gamma_C$, $\Gamma_A$ are Dirichlet, which Neumann boundaries?</li>
+        <li>Modify the variational form accordingly. Item 1 gives $T$ on the water side.</li>
+      </ol>
+    </div>
+    <div class="fig" style="margin-top: 10px;"><svg viewBox="0 0 520 470" role="img" aria-label="Cross section of a dam on a rock bed with the lake on the left; the upstream face, the base, the crest and the downstream face are named; the water pressure grows linearly with the depth x">
+<defs><pattern id="rock-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="12" stroke="#c3c2b7" stroke-width="2"/></pattern></defs>
+<rect x="10.0" y="390.0" width="500.0" height="40.0" fill="url(#rock-hatch)"/>
+<line x1="10.0" y1="390.0" x2="510.0" y2="390.0" stroke="#898781" stroke-width="1.5"/>
+<text x="510.0" y="458.0" font-size="18" fill="#52514e" text-anchor="end">rock bed</text>
+<rect x="10.0" y="110.0" width="220.0" height="280.0" fill="#e3eef5"/>
+<line x1="10.0" y1="110.0" x2="230.0" y2="110.0" stroke="#5b8fb3" stroke-width="2"/>
+<polygon points="82.0,94.0 98.0,94.0 90.0,106.0" fill="none" stroke="#5b8fb3" stroke-width="1.6" stroke-linejoin="round"/>
+<line x1="84.0" y1="117.0" x2="96.0" y2="117.0" stroke="#5b8fb3" stroke-width="1.4"/>
+<line x1="87.0" y1="122.0" x2="93.0" y2="122.0" stroke="#5b8fb3" stroke-width="1.4"/>
+<text x="70.0" y="205.0" font-size="19" fill="#52514e" text-anchor="middle">lake</text>
+<line x1="32.0" y1="110.0" x2="32.0" y2="369.0" stroke="#52514e" stroke-width="1.5"/>
+<polygon points="32.0,378.0 27.5,369.0 36.5,369.0" fill="#52514e" stroke="none"/>
+<text x="44.0" y="372.0" font-size="21" fill="#52514e"><tspan font-style="italic">x</tspan></text>
+<polygon points="230.0,110.0 230.0,390.0 110.0,390.0" fill="rgba(82,81,78,0.06)" stroke="none"/>
+<line x1="230.0" y1="110.0" x2="110.0" y2="390.0" stroke="#52514e" stroke-width="1.2"/>
+<line x1="206.0" y1="166.0" x2="219.0" y2="166.0" stroke="#52514e" stroke-width="1.5"/>
+<polygon points="228.0,166.0 219.0,170.5 219.0,161.5" fill="#52514e" stroke="none"/>
+<line x1="182.0" y1="222.0" x2="219.0" y2="222.0" stroke="#52514e" stroke-width="1.5"/>
+<polygon points="228.0,222.0 219.0,226.5 219.0,217.5" fill="#52514e" stroke="none"/>
+<line x1="158.0" y1="278.0" x2="219.0" y2="278.0" stroke="#52514e" stroke-width="1.5"/>
+<polygon points="228.0,278.0 219.0,282.5 219.0,273.5" fill="#52514e" stroke="none"/>
+<line x1="134.0" y1="334.0" x2="219.0" y2="334.0" stroke="#52514e" stroke-width="1.5"/>
+<polygon points="228.0,334.0 219.0,338.5 219.0,329.5" fill="#52514e" stroke="none"/>
+<text x="162.0" y="258.0" font-size="20" fill="#52514e" text-anchor="end"><tspan font-style="italic">g</tspan>(<tspan font-style="italic">x</tspan>)</text>
+<polygon points="230.0,390.0 230.0,110.0 275.0,110.0 450.0,390.0" fill="#ffffff" stroke="#1d2433" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="318.0" y="312.0" font-size="26" fill="#1d2433" text-anchor="middle">Ω</text>
+<text x="318.0" y="336.0" font-size="16" fill="#52514e" text-anchor="middle">dam</text>
+<text x="240.0" y="252.0" font-size="21" fill="#1d2433">Γ<tspan font-size="15" dy="4.5" font-style="italic">W</tspan><tspan dy="-4.5"></tspan></text>
+<text x="252.5" y="98.0" font-size="21" fill="#1d2433" text-anchor="middle">Γ<tspan font-size="15" dy="4.5" font-style="italic">C</tspan><tspan dy="-4.5"></tspan></text>
+<text x="380.0" y="236.0" font-size="21" fill="#1d2433">Γ<tspan font-size="15" dy="4.5" font-style="italic">A</tspan><tspan dy="-4.5"></tspan></text>
+<text x="330.0" y="378.0" font-size="21" fill="#1d2433" text-anchor="middle">Γ<tspan font-size="15" dy="4.5" font-style="italic">R</tspan><tspan dy="-4.5"></tspan></text>
+</svg></div>
+  </div>
+  <aside class="notes">
+    Solution of items 2 and 3. Gamma_R: Dirichlet, the dam is fixed to the rock, u = 0, so v = 0 there. Gamma_W:
+    Neumann, the water pushes against the face, sigma n = -g(x) n (item 1 b with the pressure p = g(x); it acts against
+    the outward normal). Gamma_C and Gamma_A:
+    homogeneous Neumann, sigma n = 0, no boundary term. Find u with u = 0 on Gamma_R such that
+    int sigma(u) : epsilon(v) dx = int f . v dx - int_Gamma_W g(x) n . v ds for all v with v = 0 on Gamma_R;
+    f is the own weight of the dam.
+  </aside>
+</section>
+
+<!-- ============================================================ Exercise 2 -->
+<section>
+  <p class="kicker">Exercise 2</p>
   <h2>Principal stresses, invariants and equivalent stresses</h2>
   <p class="small" style="margin: 0;">At a point of a component the stress tensor (in MPa) is</p>
   $$\sigma = \begin{pmatrix} 50 & 30 & 0 \\ 30 & -20 & 0 \\ 0 & 0 & 10 \end{pmatrix} .$$
@@ -1269,10 +1385,10 @@ plot(rankine(u))
   </aside>
 </section>
 
-<!-- ============================================================ Exercise 2 -->
+<!-- ============================================================ Exercise 3 -->
 <!-- commented out (von Mises version)
 <section>
-  <p class="kicker">Exercise 2</p>
+  <p class="kicker">Exercise 3</p>
   <h2>Tresca and von Mises</h2>
   <ol class="mid">
     <li>Show that $\sqrt{3 J_2} = \sqrt{\tfrac12 \big[(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2\big]}$,
@@ -1302,7 +1418,7 @@ plot(rankine(u))
 -->
 
 <section>
-  <p class="kicker">Exercise 2</p>
+  <p class="kicker">Exercise 3</p>
   <h2>Rankine and Tresca</h2>
   <ol class="mid">
     <li>Compute $\sigma_R$ and $\sigma_T$ for the tension test $(\sigma, 0, 0)$, equibiaxial tension $(\sigma, \sigma, 0)$,
