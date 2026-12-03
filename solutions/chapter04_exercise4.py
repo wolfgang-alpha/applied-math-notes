@@ -1,6 +1,7 @@
-# Chapter 4, exercise 4: the beam with holes of chapter 3 (example 3, end load), Tresca and Rankine with the helper
-# functions of chapter 4. Prints where the maxima are and the stress tensors there, and writes the figure of the slide,
-# chapter04_exercise4.svg (pasted into slides/chapter04.html).
+# Chapter 4, exercise 4: the beam with holes of chapter 3 (example 3, end load) as a thin plate in plane stress,
+# sigma_zz = 0. Tresca, Rankine and von Mises from the in-plane principal stresses and the third one, 0. Prints where the
+# maxima are and the stress tensors there, and writes the figure of the slide, chapter04_exercise4.svg (pasted into
+# slides/chapter04.html).
 #
 #   docker run --rm --user "$(id -u):$(id -g)" -v "$PWD":/home/fenics/shared wolfla/fenics-notebook:2026-10-06 \
 #       python3 chapter04_exercise4.py
@@ -29,30 +30,28 @@ for X in mesh.coordinates():     # map the squares onto circles
         t = (s - a)/(0.5 - a)    # 0 on the hole, 1 on the cell edge
         X[:] = centre + d*((1 - t)*R/r + t*0.5/s)
 
-# ---------------------------------------------------------------- material and stresses as in chapter 4
+# ---------------------------------------------------------------- material: plane stress, sigma_zz = 0
 tol = 1e-3
 E, nu = 1000.0, 0.3
-kappa = E/(3*(1 - 2*nu))
-G     = E/(2*(1 + nu))
+G      = E/(2*(1 + nu))
+lmbda_ = E*nu/(1 - nu**2)     # plane stress: sigma = lmbda_ tr(eps) I + 2 G eps for the 2 by 2 matrices
 
 def epsilon(u):
     return sym(grad(u))
 
 def psi(eps):
-    return 0.5*kappa*tr(eps)**2 + G*(inner(eps, eps) - tr(eps)**2/3)
+    return 0.5*lmbda_*tr(eps)**2 + G*inner(eps, eps)
 
 def sigma(u):
     eps = variable(epsilon(u))
     return diff(psi(eps), eps)
 
-def sigma_zz(u):
-    return (kappa - 2*G/3)*tr(epsilon(u))      # plane strain: lambda tr(eps) = nu (sigma_xx + sigma_yy)
-
 def principal_stresses(u):
+    # the eigenvalues of the 2 by 2 matrix, s_a >= s_b; the third principal stress is sigma_zz = 0
     s = sigma(u)
-    c = 0.5*(s[0, 0] + s[1, 1])
-    r = sqrt(0.25*(s[0, 0] - s[1, 1])**2 + s[0, 1]**2)
-    return c + r, c - r, sigma_zz(u)
+    mean = 0.5*(s[0, 0] + s[1, 1])
+    root = sqrt(0.25*(s[0, 0] - s[1, 1])**2 + s[0, 1]**2)
+    return mean + root, mean - root
 
 def larger(a, b):
     return 0.5*(a + b + abs(a - b))
@@ -61,16 +60,16 @@ def smaller(a, b):
     return 0.5*(a + b - abs(a - b))
 
 def rankine(u):
-    s_a, s_b, s_zz = principal_stresses(u)
-    return larger(s_a, s_zz)
+    s_a, s_b = principal_stresses(u)
+    return larger(s_a, 0.0)                         # sigma_1: s_a or the 0 of sigma_zz
 
 def tresca(u):
-    s_a, s_b, s_zz = principal_stresses(u)
-    return larger(s_a, s_zz) - smaller(s_b, s_zz)
+    s_a, s_b = principal_stresses(u)
+    return larger(s_a, 0.0) - smaller(s_b, 0.0)     # sigma_1 - sigma_3 with 0 sorted in
 
 def von_mises(u):
-    s_a, s_b, s_zz = principal_stresses(u)
-    return sqrt(0.5*((s_a - s_b)**2 + (s_b - s_zz)**2 + (s_zz - s_a)**2))
+    s_a, s_b = principal_stresses(u)
+    return sqrt(s_a**2 - s_a*s_b + s_b**2)
 
 # ---------------------------------------------------------------- example 3 of chapter 3: clamped, end load
 def left(x, on_boundary):
@@ -99,27 +98,26 @@ for name, f in fields.items():
     print("%-9s max %.2f at %s" % (name, values[top[0]], ", ".join("(%.2f, %.2f) %.2f" % (X[i][0], X[i][1], values[i])
                                                                for i in top)))
 
-components = [project(sigma(u)[0, 0], W), project(sigma(u)[1, 1], W), project(sigma(u)[0, 1], W),
-              project(sigma_zz(u), W)]
+components = [project(sigma(u)[0, 0], W), project(sigma(u)[1, 1], W), project(sigma(u)[0, 1], W)]
 points = {'A': (0.0, height), 'B': (0.0, 0.0), 'over the first hole, top': (0.75, height),
           'over the first hole, bottom': (0.75, 0.0)}
 print()
 for name, p in points.items():
-    sxx, syy, sxy, szz = [c(*p) for c in components]
-    print("%s %s: sigma_xx %.3f, sigma_yy %.3f, sigma_xy %.3f, sigma_zz %.3f | FEniCS: Tresca %.2f, Rankine %.2f, "
-          "von Mises %.2f" % (name, p, sxx, syy, sxy, szz, fields['Tresca'](*p), fields['Rankine'](*p),
-                              fields['von Mises'](*p)))
+    sxx, syy, sxy = [c(*p) for c in components]
+    print("%s %s: sigma_xx %.3f, sigma_yy %.3f, sigma_xy %.3f | FEniCS: Tresca %.2f, Rankine %.2f, von Mises %.2f"
+          % (name, p, sxx, syy, sxy, fields['Tresca'](*p), fields['Rankine'](*p), fields['von Mises'](*p)))
 
 # the solution, from the tensors rounded to one decimal as on the slide
 print()
 for name in ('A', 'B'):
-    sxx, syy, sxy, szz = [round(c(*points[name]), 1) for c in components]
-    c, r = 0.5*(sxx + syy), np.hypot(0.5*(sxx - syy), sxy)
-    s1, s2, s3 = sorted([c + r, c - r, szz], reverse=True)
-    print("%s: sigma = [[%.1f, %.1f], [%.1f, %.1f]], sigma_zz = %.1f;  c = %.3f, r = %.3f;  sigma_1,2,3 = %.2f, %.2f, %.2f"
-          % (name, sxx, sxy, sxy, syy, szz, c, r, s1, s2, s3))
+    sxx, syy, sxy = [round(c(*points[name]), 1) for c in components]
+    mean, root = 0.5*(sxx + syy), np.hypot(0.5*(sxx - syy), sxy)
+    s_a, s_b = mean + root, mean - root
+    s1, s2, s3 = sorted([s_a, s_b, 0.0], reverse=True)
+    print("%s: sigma = [[%.1f, %.1f], [%.1f, %.1f]];  mean %.3f, root %.3f;  sigma_a, sigma_b = %.3f, %.3f;  "
+          "sigma_1,2,3 = %.2f, %.2f, %.2f" % (name, sxx, sxy, sxy, syy, mean, root, s_a, s_b, s1, s2, s3))
     print("   Tresca %.2f, von Mises %.2f, Rankine %.2f"
-          % (s1 - s3, np.sqrt(0.5*((s1 - s2)**2 + (s2 - s3)**2 + (s3 - s1)**2)), s1))
+          % (s1 - s3, np.sqrt(s_a**2 - s_a*s_b + s_b**2), s1))
 
 # ---------------------------------------------------------------- the figure of the slide: Tresca above, Rankine below
 vmax  = 20.0                                       # common colour scale 0 .. vmax, darker beyond (Rankine at A)
