@@ -37,6 +37,10 @@ The FEniCS scripts there produce the numbers in the solutions.
 
 Larger examples are in [examples](examples): [a suspension bridge](examples/bridge) in 3D under its own weight,
 with a film of the total potential energy falling to its minimum (to chapter 3) and its equivalent stresses (to chapter 4).
+[The hanging rope](examples/hanging_rope/hanging_rope.pdf) starts chapter 4: the track rope of a cable car as an
+inextensible rope with a Lagrange multiplier for its length, the force at the supports from the equilibrium of forces,
+and stress and strain of a real steel rope compared with failure ([LaTeX source](examples/hanging_rope/hanging_rope.tex),
+[numbers](examples/hanging_rope/hanging_rope.py)).
 
 ## Running the notebooks with Docker
 

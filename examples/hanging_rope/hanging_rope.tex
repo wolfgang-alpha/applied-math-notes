@@ -1,0 +1,398 @@
+% The hanging rope: the force, stress and strain in the track rope of a cable car. An example to start chapter 4.
+% Compile with  pdflatex hanging_rope.tex  (twice). The numbers come from hanging_rope.py.
+\documentclass[11pt, a4paper]{article}
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath, amssymb, mathtools}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{patterns, arrows.meta, angles, quotes}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[hidelinks]{hyperref}
+
+% colours of the slides
+\definecolor{dir}{HTML}{2A78D6}
+\definecolor{neu}{HTML}{EB6834}
+\definecolor{ink}{HTML}{1D2433}
+\definecolor{ink2}{HTML}{52514E}
+\definecolor{hair}{HTML}{C3C2B7}
+
+\newcommand{\un}[2]{\ensuremath{#1\,\mathrm{#2}}}   % number and unit
+\setlength{\parskip}{0.6em}
+\newcommand{\dd}{\mathrm{d}}
+
+\begin{document}
+
+{\small\color{ink2}\textsc{Applied math notes}}\par\vspace{-0.4em}
+{\LARGE\bfseries The hanging rope}\par\vspace{0.1em}
+{\large Force, stress and strain in the track rope of a cable car: an example to start chapter 4}\par\vspace{0.8em}
+
+A cable car hangs from its track rope, a steel rope between two supports. How large is the force in the
+rope, which stress and strain does it cause, and how far is that from failure? We answer this in four steps:
+the shape of the rope as the minimum of its potential energy, the force at the supports from the equilibrium of
+forces, stress and strain from the data of a real rope, and the comparison with the failure strain.
+
+%% ====================================================================================================
+\section{An inextensible rope}
+
+The rope has the length $L$ and the weight $q$ per unit length. It hangs between two supports at the same height
+whose distance $b$ is smaller than $L$. As a first model the rope is \emph{inextensible}: its length stays $L$
+whatever the force in it. It has no bending stiffness either.
+
+The unknown is the deflection $w(x)$, measured downwards from the line between the supports, on the domain
+$[0, b]$ with $w(0) = w(b) = 0$. A piece of rope over $\dd x$ has the length
+$\dd s = \sqrt{1 + w'(x)^2}\,\dd x$, so the whole rope has the length
+\[
+  \ell(w) = \int_0^b \sqrt{1 + w'^2}\; \dd x .
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % ground and supports
+  \fill[pattern=north east lines, pattern color=hair] (-0.8, -3.4) rectangle (10.8, -3.15);
+  \draw[hair, thick] (-0.8, -3.15) -- (10.8, -3.15);
+  \draw[ink2, line width=3pt] (0, -3.15) -- (0, 0);
+  \draw[ink2, line width=3pt] (10, -3.15) -- (10, 0);
+  % axis and reference line
+  \draw[ink2, dashed] (0, 0) -- (10, 0);
+  \draw[->, ink2] (10, 0) -- (11.0, 0) node[right] {$x$};
+  % the rope
+  \draw[dir, line width=1.6pt, domain=0:10, samples=80] plot (\x, {-6*(cosh(5/6) - cosh((\x - 5)/6))});
+  \fill[ink] (0, 0) circle (2.4pt) (10, 0) circle (2.4pt);
+  % weight per length
+  \foreach \x in {1.0, 2.0, 3.0, 4.0, 6.0, 7.0, 8.0, 9.0}
+    \draw[->, ink2] (\x, {-6*(cosh(5/6) - cosh((\x - 5)/6)) - 0.05}) -- ++(0, -0.45);
+  \node[ink2] at (8.3, -1.95) {$q$};
+  % deflection and sag
+  \draw[->, ink, thick] (2.5, 0) -- (2.5, -1.72) node[midway, left] {$w(x)$};
+  \draw[<->, ink] (5, 0) -- (5, -2.207) node[midway, right] {$f$};
+  % span
+  \draw[<->, ink] (0, 0.6) -- (10, 0.6) node[midway, fill=white] {$b$};
+  \draw[ink2] (0, 0.15) -- (0, 0.75) (10, 0.15) -- (10, 0.75);
+  \node[dir, font=\small] at (7.3, -0.6) {rope of length $L > b$};
+\end{tikzpicture}
+\end{center}
+
+%% ====================================================================================================
+\section{The total energy with a Lagrange multiplier}
+
+An inextensible rope stores no strain energy; its potential energy is that of its weight alone. A piece
+$\dd s$ at the depth $w$ below the supports has the potential energy $-q\,w\,\dd s$. The rope hangs in the shape
+of least potential energy among all shapes of length $L$:
+\[
+  -\int_0^b q\, w \sqrt{1 + w'^2}\; \dd x \;\to\; \min \qquad \text{subject to} \qquad \ell(w) = L .
+\]
+Without the constraint there would be no minimum: a longer rope could sink lower, and the energy would fall
+without bound. The constraint is enforced by a Lagrange multiplier $\lambda$, which gives the total energy
+\[
+  \boxed{\begin{aligned}
+    \Pi(w, \lambda) &= -\int_0^b q\, w \sqrt{1 + w'^2}\; \dd x
+      + \lambda \left( \int_0^b \sqrt{1 + w'^2}\; \dd x - L \right) \\
+    &= \int_0^b (\lambda - q\, w) \sqrt{1 + w'^2}\; \dd x - \lambda L
+  \end{aligned}}
+\]
+$\lambda$ multiplies a length and gives an energy, so it is a force. In equilibrium $\Pi$ is stationary in
+both arguments. Varying $\lambda$ gives $\partial \Pi / \partial \lambda = \ell(w) - L = 0$, the constraint.
+Varying $w$ by $\delta w$ with $\delta w(0) = \delta w(b) = 0$ (the supports do not move) gives the
+Euler--Lagrange equation.
+
+%% ====================================================================================================
+\section{The Euler--Lagrange equation}
+
+$\Pi(w, \lambda) = \int_0^b F(w, w')\, \dd x - \lambda L$ with $F(w, w') = (\lambda - q\,w)\sqrt{1 + w'^2}$.
+Integration by parts turns the first variation into
+\[
+  \delta \Pi = \int_0^b \Big( \frac{\partial F}{\partial w} - \frac{\dd}{\dd x} \frac{\partial F}{\partial w'} \Big)
+  \delta w \; \dd x + \Big[ \frac{\partial F}{\partial w'}\, \delta w \Big]_0^b ,
+\]
+and the boundary term vanishes because $\delta w(0) = \delta w(b) = 0$. $\delta\Pi = 0$ for all $\delta w$ gives
+\[
+  \frac{\dd}{\dd x} \frac{\partial F}{\partial w'} = \frac{\partial F}{\partial w}, \qquad
+  \frac{\partial F}{\partial w} = -q \sqrt{1 + w'^2}, \qquad
+  \frac{\partial F}{\partial w'} = \frac{(\lambda - q\,w)\, w'}{\sqrt{1 + w'^2}} ,
+\]
+that is
+\[
+  \frac{\dd}{\dd x} \left( \frac{(\lambda - q\,w)\, w'}{\sqrt{1 + w'^2}} \right) = -q \sqrt{1 + w'^2} .
+\]
+With $s = \sqrt{1 + w'^2}$ we have $(\lambda - q\,w)' = -q\,w'$ and $(w'/s)' = w''/s - w'^2 w''/s^3 = w''/s^3$, so the
+product rule gives
+\[
+  -\frac{q\, w'^2}{s} + \frac{(\lambda - q\,w)\, w''}{s^3} = -q\, s .
+\]
+Multiplying by $s^3$ and using $s^2 - w'^2 = 1$:
+\[
+  (\lambda - q\,w)\, w'' = -q\, s^2 \big(s^2 - w'^2\big) = -q \big(1 + w'^2\big) .
+\]
+The substitution $v(x) = \lambda/q - w(x)$, with $v' = -w'$ and $v'' = -w''$, removes $q$ and $\lambda$:
+\[
+  \boxed{\; v\, v'' = 1 + v'^2 \;}
+\]
+a nonlinear ODE of second order.
+
+\paragraph{Solving by guessing.} We need a function with $v v'' - v'^2 = 1$. This looks like
+$\cosh^2 - \sinh^2 = 1$, and $\cosh' = \sinh$, $\sinh' = \cosh$. So try
+$v = c \cosh\big(k (x - x_0)\big)$:
+\[
+  v\, v'' = c^2 k^2 \cosh^2\big(k(x - x_0)\big), \qquad
+  1 + v'^2 = 1 + c^2 k^2 \sinh^2\big(k(x - x_0)\big) .
+\]
+They are equal for all $x$ if $c^2 k^2 = 1$. With $a = c = 1/k$ the solution is
+\[
+  v(x) = a \cosh \frac{x - x_0}{a}, \qquad w(x) = \frac{\lambda}{q} - a \cosh \frac{x - x_0}{a} .
+\]
+It has two free constants, $a$ and $x_0$, as a second-order ODE requires. This curve is the
+\emph{catenary}.
+
+%% ====================================================================================================
+\section{The constants: supports and length}
+
+There are three unknowns, $a$, $x_0$ and $\lambda$, and three conditions.
+\begin{itemize}
+  \item $w(0) = w(b)$ gives $\cosh(x_0/a) = \cosh\big((b - x_0)/a\big)$, so $x_0 = b/2$: the rope is symmetric.
+  \item $w(0) = 0$ gives $\lambda = q\, a \cosh\dfrac{b}{2a}$.
+  \item The length, with $\sqrt{1 + \sinh^2} = \cosh$:
+    $\displaystyle \ell(w) = \int_0^b \cosh\frac{x - b/2}{a}\; \dd x = 2a \sinh\frac{b}{2a} = L$.
+\end{itemize}
+This gives
+\[
+  \boxed{\; w(x) = a \left( \cosh\frac{b}{2a} - \cosh\frac{x - b/2}{a} \right), \qquad
+    2a \sinh\frac{b}{2a} = L, \qquad \lambda = q\, a \cosh\frac{b}{2a} .\;}
+\]
+As $a$ grows from $0$ to $\infty$, the length $2a\sinh(b/2a)$ falls from $\infty$ to $b$. So for every $L > b$
+there is exactly one $a$. For $L < b$ there is none, because the rope does not reach the second support. The
+straight rope, $L = b$, appears only as the limit $a \to \infty$. The equation for $a$ has no closed-form
+solution. Newton's method needs a starting value, which the shallow rope gives: for small $z = b/2a$,
+$\sinh z \approx z + z^3/6$, so
+\[
+  L \approx b + \frac{b^3}{24\, a^2}, \qquad a_0 = \sqrt{\frac{b^3}{24\,(L - b)}} .
+\]
+The sag and the slope at the supports are
+\[
+  f = w(b/2) = a \left( \cosh\frac{b}{2a} - 1 \right) \approx \frac{b^2}{8a}, \qquad
+  \tan\alpha = |w'(0)| = \sinh\frac{b}{2a} .
+\]
+The same catenary appears in chapter 6, where the rope is solved as a constrained minimization with FEniCS.
+
+%% ====================================================================================================
+\section{The force at the supports: equilibrium of forces}
+
+A rope without bending stiffness carries only a tensile force $T$, along its tangent. Cut the rope free at both
+supports. Each support pulls on the rope with $T$, along the tangent of the rope, at the angle $\alpha$ to the
+horizontal. The load is the weight of the rope, $qL$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9, >=Stealth]
+  \draw[dir, line width=1.6pt, domain=0:10, samples=80] plot (\x, {-6*(cosh(5/6) - cosh((\x - 5)/6))});
+  % support forces along the tangents, angle 43 degrees in this sketch
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (10, 0);
+  \draw[->, neu, line width=1.4pt] (A) -- ++(137:2.6) coordinate (TA) node[above left] {$T$};
+  \draw[->, neu, line width=1.4pt] (B) -- ++(43:2.6) coordinate (TB) node[above right] {$T$};
+  % components at the right support
+  \draw[->, neu, dashed] (B) -- ++(1.90, 0) coordinate (HB) node[right] {$H = T\cos\alpha$};
+  \draw[->, neu, dashed] (B) -- ++(0, 1.77) node[above] {$V = T\sin\alpha$};
+  \draw[ink2] (B) -- ++(-1.6, 0);
+  \coordinate (Bl) at (8.4, 0);
+  \pic[draw, ink, angle radius=0.9cm, "$\alpha$", angle eccentricity=1.35] {angle = HB--B--TB};
+  % left support: the angle
+  \draw[ink2] (A) -- ++(-1.9, 0) coordinate (AL);
+  \pic[draw, ink, angle radius=0.9cm, "$\alpha$", angle eccentricity=1.35] {angle = TA--A--AL};
+  \fill[ink] (A) circle (2.4pt) (B) circle (2.4pt);
+  % weight
+  \draw[->, ink, line width=1.4pt] (5, -0.4) -- (5, -1.9) node[pos=0.25, right] {$qL$};
+  \node[dir] at (2.1, -2.0) {rope};
+\end{tikzpicture}
+\end{center}
+
+\begin{align*}
+  \text{horizontal:}\quad & T \cos\alpha - T\cos\alpha = 0, \quad \text{both supports pull outwards with } H = T\cos\alpha , \\
+  \text{vertical:}\quad & 2\, T \sin\alpha = q\, L \qquad\Longrightarrow\qquad \boxed{\; T = \frac{q\, L}{2 \sin\alpha} \;}
+\end{align*}
+Each support carries half the weight, $V = qL/2$. With $\tan\alpha = \sinh(b/2a)$ we get
+$\sin\alpha = \tan\alpha / \sqrt{1 + \tan^2\alpha} = \tanh(b/2a)$, and with $L = 2a\sinh(b/2a)$
+\[
+  T = \frac{2 q\, a \sinh(b/2a)}{2 \tanh(b/2a)} = q\, a \cosh\frac{b}{2a} = \lambda, \qquad
+  H = T \cos\alpha = q\, a .
+\]
+\textbf{The Lagrange multiplier is the force at the supports.} This is no accident. The multiplier tells how the
+minimal energy changes with the constraint, $\dd\Pi/\dd L = -\lambda$. Paying out a little more rope $\dd L$ at a
+support, against the rope force $T$, lowers the potential energy by $T\,\dd L$.
+
+\paragraph{The largest force is at the supports.} Cut out the piece between the lowest point and a point $x$. Its
+horizontal equilibrium gives the same $H$ everywhere along the rope. Its vertical equilibrium gives
+$V(x) = q\, s(x)$, the weight of the piece of arc length $s(x)$. So
+$T(x) = \sqrt{H^2 + q^2 s(x)^2}$, which is smallest, $H$, at the lowest point and largest at the supports. Written
+with the deflection, $T(x) = \lambda - q\, w(x)$: the force falls with the depth, by the weight of a rope as long as
+the depth.
+
+\paragraph{A check with the sag.} The sag $f$ can be seen and measured on a real rope. Take moments about the
+support for half the rope. If the rope is shallow, its weight is nearly uniform along the span: $q\,b/2$, acting
+at $b/4$ from the support. So $H f \approx (q\,b/2)(b/4)$, which is the well-known
+\[
+  H \approx \frac{q\, b^2}{8 f} .
+\]
+
+%% ====================================================================================================
+\section{Numbers for a real track rope}
+
+Track ropes are full locked coil ropes: round wires in the core and layers of interlocking Z-shaped wires
+outside. Data for a rope of diameter $d = \un{50}{mm}$, wire grade \un{1770}{N/mm^2}, over a span of
+\un{1000}{m}:
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+  \toprule
+  metallic cross section & $A = \un{1730}{mm^2}$ & fill factor $A / (\pi d^2/4) = 0.88$ \cite{am} \\
+  mass, including grease & \un{14.45}{kg/m} & weight $q = \un{141.7}{N/m}$ \cite{am} \\
+  minimum breaking force & $F_\mathrm{min} = \un{2754}{kN}$ & \cite{am} \\
+  modulus of the rope & $E = \un{160}{kN/mm^2}$ & $\pm\,10$, full locked coil ropes \cite[Table~3.1]{ec3} \\
+  span, rope length & $b = \un{1000}{m}$, $L = \un{1005}{m}$ & \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+The rope modulus is lower than the \un{210}{kN/mm^2} of steel because the wires lie in helices. A helix stretches
+partly by tightening, in addition to the stretch of the wire.
+
+\begin{enumerate}
+  \item The parameter $a$: starting from $a_0 = \sqrt{10^9/(24 \cdot 5)}\,\mathrm{m} = \un{2886.75}{m}$,
+    Newton's method gives $a_1 = \un{2888.91}{m}$, and $a_2 = \un{2888.914}{m}$ fits the length
+    to \un{10^{-11}}{m}. So $a = \un{2888.9}{m}$ and $b/2a = 0.17308$.
+  \item Sag: $f = a(\cosh 0.17308 - 1) = \un{2888.9}{m} \cdot 0.01501 = \un{43.4}{m}$, or 4.3\,\% of the span.
+  \item Angle at the supports: $\tan\alpha = \sinh 0.17308 = 0.1739$, so $\alpha = \ensuremath{9.87^\circ}$.
+  \item Force at the supports: the rope weighs $qL = \un{142.5}{kN}$, so
+    \[
+      T = \frac{qL}{2\sin\alpha} = \frac{\un{71.2}{kN}}{0.1714} = \un{415.6}{kN}, \qquad
+      H = q\,a = \un{409.5}{kN} = 0.985\, T .
+    \]
+    The check with the sag gives $q b^2 / 8f = \un{408.5}{kN}$ for $H$.
+  \item Stress and strain at the supports:
+    \[
+      \boxed{\; \sigma = \frac{T}{A} = \frac{\un{415.6}{kN}}{\un{1730}{mm^2}} = \un{240}{N/mm^2}, \qquad
+      \varepsilon = \frac{\sigma}{E} = \frac{240}{160\,000} = 0.150\,\% .\;}
+    \]
+\end{enumerate}
+
+%% ====================================================================================================
+\section{Compared with failure}
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+  \toprule
+  & stress & strain \\
+  \midrule
+  rope at the supports, own weight                                     & \un{240}{N/mm^2}  & 0.15\,\% \\
+  rope at its minimum breaking force, $F_\mathrm{min}/A$ and $F_\mathrm{min}/(EA)$ & \un{1592}{N/mm^2} & 1.0\,\% \\
+  wire: tensile strength and elongation at fracture                    & \un{1770}{N/mm^2} & $\geq 3.5\,\%$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+  \item The rope's own weight uses only $1/6.6$ of its breaking force. The rest is left for the cabins with their
+    passengers, for wind and ice, and for the dynamic loads of braking. The cableway standards prescribe minimum
+    safety factors for track ropes under all these loads together \cite{en12930}.
+  \item The rope breaks at \un{1592}{N/mm^2}, less than the \un{1770}{N/mm^2} of its wires. The wires in the
+    helices do not share the load equally (the spinning loss).
+  \item Strains: the 0.15\,\% under the own weight is small. Linear elastically, the rope would reach its
+    breaking force at a strain of about 1\,\%. Cold-drawn high-strength steel wire breaks at a few percent; the standard for
+    prestressing strand, made of the same kind of wire, demands an elongation of at least 3.5\,\% \cite{a416}.
+    Between the end of the elastic range and fracture the wire deforms plastically.
+\end{itemize}
+
+\paragraph{How tight can the rope be?} The shorter the rope, the flatter it hangs and the larger the force:
+$T = qL/(2\sin\alpha)$ grows without bound as $\alpha \to 0$. A rope can never be pulled straight. This rope breaks
+once $L - b < \un{0.11}{m}$, a slack of 11\,cm on a kilometre.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrrr@{}}
+  \toprule
+  $L - b$ & sag $f$ & $\alpha$ & $T$ & $\sigma$ & $\varepsilon$ & $F_\mathrm{min}/T$ & $T$, elastic rope \\
+  m & m & deg & kN & N/mm$^2$ & \% & & kN \\
+  \midrule
+   1 &  19.4 &  4.4 & 918 & 531 & 0.33 &  3.0 & 538 \\
+   2 &  27.4 &  6.3 & 651 & 376 & 0.24 &  4.2 & 479 \\
+   5 &  43.4 &  9.9 & 416 & 240 & 0.15 &  6.6 & 370 \\
+  10 &  61.5 & 13.9 & 298 & 173 & 0.11 &  9.2 & 285 \\
+  20 &  87.2 & 19.4 & 218 & 126 & 0.08 & 12.7 & 214 \\
+  50 & 139.3 & 29.7 & 150 &  87 & 0.05 & 18.3 & 149 \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{semilogxaxis}[
+    width=0.82\textwidth, height=7cm,
+    xmin=0.01, xmax=100, ymin=0, ymax=3200,
+    xlabel={slack $L - b$ in m}, ylabel={force at the supports $T$ in kN},
+    grid=both, grid style={hair!60}, minor grid style={hair!30},
+    axis line style={ink2}, tick style={ink2},
+    declare function={zz(\s) = 10^(\s);},
+    every axis plot/.append style={line width=1.4pt},
+  ]
+  % inextensible rope, parametrized by z = b/2a: L - b = b (sinh z/z - 1), T = q b cosh z/(2z);
+  % the series for sinh z/z - 1 avoids the cancellation for small z
+  \addplot[dir, domain=-2.15:-0.09, samples=120, variable=\t]
+    ({1000*(zz(\t)^2/6 + zz(\t)^4/120 + zz(\t)^6/5040 + zz(\t)^8/362880)}, {70.85*cosh(zz(\t))/zz(\t)});
+  % elastic rope of unstretched length L, from hanging_rope.py
+  \addplot[ink2, dashed] coordinates {(0.01,616) (0.02,615) (0.05,613) (0.1,608) (0.2,599) (0.5,575) (1,538)
+    (2,479) (5,370) (10,285) (20,214) (50,149) (100,121)};
+  % minimum breaking force
+  \addplot[neu, line width=1.0pt, domain=0.01:100] {2754};
+  \node[neu, above left, font=\small, yshift=1pt, fill=white, inner sep=1.5pt] at (axis cs:80, 2754)
+    {minimum breaking force \un{2754}{kN}};
+  \node[dir, right, font=\small, fill=white, inner sep=1.5pt] at (axis cs:0.34, 1850) {inextensible rope};
+  \node[ink2, below right, font=\small, fill=white, inner sep=1.5pt] at (axis cs:0.012, 570) {elastic rope, $E = \un{160}{kN/mm^2}$};
+  \addplot[only marks, mark=*, mark size=2.4pt, ink, line width=0.6pt] coordinates {(5, 415.6)};
+  \node[ink, above right, font=\small, fill=white, inner sep=1.5pt] at (axis cs:5, 450) {worked example};
+  \draw[ink2, dotted, line width=0.8pt] (axis cs:0.11, 750) -- (axis cs:0.11, 2754);
+  \node[ink2, left, font=\small, align=right, fill=white, inner sep=1.5pt] at (axis cs:0.1, 1900) {breaks below\\ \un{0.11}{m}};
+\end{semilogxaxis}
+\end{tikzpicture}
+\end{center}
+
+%% ====================================================================================================
+\section{What the inextensible rope leaves out}
+
+Three questions that lead into chapter 4.
+
+\begin{enumerate}
+  \item \textbf{The rope does stretch.} Under \un{416}{kN} it becomes $\varepsilon L = \un{1.5}{m}$ longer,
+    against a slack $L - b$ of only \un{5}{m}. A longer rope sags more and pulls less. An elastic rope with the same
+    unstretched length \cite{irvine} pulls with \un{370}{kN} instead of \un{416}{kN}. With \un{2}{m} of slack the
+    stretch of \un{2.4}{m} is larger than the slack itself, and the force drops from \un{651}{kN} to \un{479}{kN}.
+    As $L \to b$ the elastic rope stays finite (dashed line), while the inextensible one breaks. For tight ropes the
+    force depends on the strain, and therefore on the material law.
+  \item \textbf{Large displacements, small strains.} The rope sinks by \un{43}{m} and its ends turn by
+    $\alpha = \ensuremath{9.9^\circ}$, yet it stretches by only 0.15\,\%. Chapter 4 splits the displacement gradient into the
+    strain $\varepsilon = \frac12(\nabla u + \nabla u^T)$ and a small rotation, and drops terms of order
+    $|\nabla u|^2$. That is not allowed here. For a rigid rotation by $\alpha$, the linear strain along the rope is
+    $\cos\alpha - 1 = -1.48\,\%$, ten times the real strain and with the wrong sign. The exact length element
+    $\sqrt{1 + w'^2}$ avoided this.
+  \item \textbf{Stress is more than a number.} In the rope the stress is the single number $\sigma = T/A$, compared
+    with a single strength. Where the rope is anchored in its socket, where a clamp grips it, and in the tower that
+    carries it, the stress is a tensor with six components. Which number should be compared with the strength
+    there? The answer is the principal stresses and the equivalent stresses of Rankine, Tresca and von Mises.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+  \bibitem{am} ArcelorMittal Ropes, data sheet \emph{Full Locked Coil}, rope diameter \un{50}{mm}, wire grade
+    \un{1770}{MPa}.
+    \url{https://barsandrods.arcelormittal.com/wiresolutions/repository/Ropes/Downloads/Datasheets/Data-Sheet-FLC.pdf}
+  \bibitem{ec3} EN 1993-1-11:2006, Eurocode 3: Design of steel structures, Part 1-11: Design of structures with
+    tension components. Table 2.2: fill factors; Table 3.1: moduli of elasticity.
+  \bibitem{a416} ASTM A416, Standard specification for low-relaxation, seven-wire steel strand for prestressed
+    concrete: total elongation under load at least 3.5\,\%.
+  \bibitem{en12930} EN 12930, Safety requirements for cableway installations designed to carry persons:
+    Calculations (tension safety factors of track ropes); EN 12927: Ropes.
+  \bibitem{irvine} H.\,M. Irvine, \emph{Cable Structures}, MIT Press, 1981: the elastic catenary,
+    $b = \dfrac{H L}{EA} + \dfrac{2H}{q} \operatorname{arsinh}\dfrac{qL}{2H}$, computed in \texttt{hanging\_rope.py}.
+\end{thebibliography}
+
+\end{document}
