@@ -1262,7 +1262,8 @@ plot(rankine(u))
     The invariants explain why step 3 depends on the principal stresses only, and the split into hydrostatic part and
     deviator explains why Tresca ignores the pressure. A safety factor of 2 means the load can double before
     the material yields. The exercises: the stress on a surface and the boundary conditions of a dam, principal stresses and equivalent stresses of a given tensor, Rankine and
-    Tresca for simple stress states, and Tresca and von Mises at the critical corners of the beam with holes.
+    Tresca for simple stress states, Tresca and von Mises at the critical corners of the beam with holes, and
+    a prompt for a mesh of something that sounds, for the modal analysis of next week.
   </aside>
 </section>
 
@@ -1656,6 +1657,51 @@ plot(rankine(u))
     So the principal stresses of B are those of A with the opposite sign: tension at A, compression at B. Tresca and
     von Mises do not change when all signs flip; Rankine uses sigma_1 itself. A steel part is equally at risk at A and
     B, a cast iron part only at A.
+  </aside>
+</section>
+
+<!-- ============================================================ Exercise 5: something that sounds -->
+<section>
+  <p class="kicker">Exercise 5 · for next week</p>
+  <h2>Something that sounds</h2>
+  <div class="cols" style="grid-template-columns: 1fr 1fr; gap: 30px; align-items: start;">
+    <div>
+      <p class="small" style="margin: 0;">Send me a <strong>prompt</strong> that describes an object that makes a sound,
+        precisely enough that a mesh can be generated from it:</p>
+      <ul class="mid">
+        <li><strong>What:</strong> a tuning fork, a bell, a singing bowl, a triangle, a wine glass, … anything that rings.</li>
+        <li><strong>Shape and size</strong>, in mm.</li>
+        <li><strong>How it is held:</strong> hanging free, held at the stem, clamped, …</li>
+        <li><strong>Material:</strong> gold, silver, copper, brass, stainless steel, aluminium, glass, …</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card">
+        <h3>For example</h3>
+        <p class="small" style="margin: 0; font-style: italic;">A tuning fork of stainless steel: two prongs 80 mm long with a
+          6 × 4 mm cross section, 12 mm apart, joined by a U-shaped base; a round stem 6 mm thick and 30 mm long, held at
+          its end.</p>
+      </div>
+      <div class="card key" style="margin-top: 16px;">
+        <h3>Next week, together</h3>
+        <p class="small" style="margin: 0;">We mesh your ideas, compute the eigenfrequencies and the modes,
+          $K \varphi = \omega^2 M \varphi$, and turn the modes into sound.</p>
+      </div>
+    </div>
+  </div>
+  <p class="small" style="margin-top: 0.7em;">Guess before we compute: the same shape in gold and in steel, which one
+    sounds higher?</p>
+  <aside class="notes">
+    The idea: the students describe the geometry in words, as a prompt, and we turn the prompts into meshes (Gmsh with
+    OpenCASCADE in the Docker image, as for the bridge), then solve the eigenvalue problem K phi = omega^2 M phi of
+    chapter 5 and synthesise the sound from the modes as for the tuning fork there. What a mesh needs is part of the
+    exercise: dimensions, how the object is held (a free object has six rigid-body modes at 0 Hz), and the material.
+    Physics for the discussion: for the same shape the frequencies scale with sqrt(E/rho)/L, Poisson's ratio changes
+    them only a little. sqrt(E/rho), about: steel 5100 m/s, stainless steel 4900, aluminium 5100, glass 5300, copper
+    3700, brass 3400, silver 2800, gold 2000 m/s. So a gold fork sounds about 0.41 times as high as one of stainless
+    steel, more than an octave lower: gold is soft and heavy. Wind instruments (trumpet, flute, organ pipe) sound by
+    their air column, not by their metal: that is an eigenvalue problem for the air pressure, Laplace's operator
+    instead of elasticity, also possible. The model has no damping; the decay of the sound is chosen per material.
   </aside>
 </section>
 
