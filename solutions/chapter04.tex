@@ -1,4 +1,5 @@
 \input{preamble}
+\usepackage{needspace}
 
 \begin{document}
 \sheet{4}{Stress and failure}
@@ -71,5 +72,108 @@ $\Gamma_C$ and $\Gamma_A$ by omission.
 
 Strong form for comparison: $-\nabla \cdot \sigma(u) = f$ in $\Omega$, $u = 0$ on $\Gamma_R$,
 $\sigma n = -p(x)\, n$ on $\Gamma_W$, $\sigma n = 0$ on $\Gamma_C \cup \Gamma_A$.
+
+%% ====================================================================== Exercise 2
+\exercise{Exercise 2: Principal stresses, invariants and equivalent stresses}
+
+$\sigma = \begin{pmatrix} 50 & 30 & 0 \\ 30 & -20 & 0 \\ 0 & 0 & 10 \end{pmatrix}$ MPa.
+
+\task{1.} The $z$-direction is decoupled: $\sigma_{zz} = 10$ is a principal stress with the direction $e_z$. The $x$--$y$
+part has the eigenvalues
+\[
+  \frac{\sigma_{xx} + \sigma_{yy}}{2} \pm \sqrt{\Big(\frac{\sigma_{xx} - \sigma_{yy}}{2}\Big)^2 + \sigma_{xy}^2}
+  = 15 \pm \sqrt{35^2 + 30^2} = 15 \pm 46.10 ,
+\]
+Mohr's circle with the centre $c = 15$ and the radius $R = \sqrt{2125} = 46.10$:
+
+\begin{center}
+\begin{tikzpicture}[x=0.045cm, y=0.045cm, >=stealth]
+  \draw[->, ink2] (-45, 0) -- (80, 0) node[right] {$\sigma$};
+  \draw[->, ink2] (0, -55) -- (0, 55) node[above] {$\tau$};
+  \draw[ink, thick] (15, 0) circle (46.10);
+  \draw[hair] (50, 30) -- (-20, -30);
+  \fill[ink] (50, 30) circle (1.6) node[above right] {$(\sigma_{xx}, \sigma_{xy}) = (50, 30)$};
+  \fill[ink] (-20, -30) circle (1.6) node[below left] {$(\sigma_{yy}, -\sigma_{xy})$};
+  \fill[ink] (15, 0) circle (1.2);
+  \fill[neu] (61.10, 0) circle (1.6) node[below right, neu] {$\sigma_1 = 61.10$};
+  \fill[neu] (-31.10, 0) circle (1.6) node[below left, neu] {$\sigma_3 = -31.10$};
+  \fill[neu] (10, 0) circle (1.6); \node[neu] at (27, -9) {$\sigma_2 = 10$};
+\end{tikzpicture}
+\end{center}
+
+Ordered: $\sigma_1 = 61.10$, $\sigma_2 = 10$, $\sigma_3 = -31.10$. The invariants:
+\[
+\begin{aligned}
+  I_1 &= \operatorname{tr}\sigma = 50 - 20 + 10 = 40 , \\
+  I_2 &= \sigma_{xx}\sigma_{yy} + \sigma_{yy}\sigma_{zz} + \sigma_{zz}\sigma_{xx} - \sigma_{xy}^2 - \sigma_{yz}^2 - \sigma_{zx}^2
+       = -1000 - 200 + 500 - 900 = -1600 , \\
+  I_3 &= \det\sigma = 10\, \big(50 \cdot (-20) - 30^2\big) = -19\,000 .
+\end{aligned}
+\]
+Check with the principal stresses, using $(c + R)(c - R) = c^2 - R^2 = 225 - 2125 = -1900$:
+$\sigma_1 + \sigma_2 + \sigma_3 = 2c + 10 = 40 = I_1$,
+$\sigma_1 \sigma_2 + \sigma_2 \sigma_3 + \sigma_3 \sigma_1 = 10 \cdot 2c - 1900 = -1600 = I_2$ and
+$\sigma_1 \sigma_2 \sigma_3 = 10 \cdot (-1900) = -19\,000 = I_3$.
+
+\task{2.} $p = -\tfrac13 I_1 = -13.33$ MPa (the mean stress is tensile, so the pressure is negative), and
+\[
+  s = \sigma + p\, I = \begin{pmatrix} 36.67 & 30 & 0 \\ 30 & -33.33 & 0 \\ 0 & 0 & -3.33 \end{pmatrix} ,
+  \qquad \operatorname{tr} s = 0 .
+\]
+\[
+  \sigma_R = \sigma_1 = 61.10 \text{ MPa}, \qquad \sigma_T = \sigma_1 - \sigma_3 = 2R = 92.20 \text{ MPa}.
+\]
+$\sigma_T$ is the diameter of the outer Mohr's circle; it does not change with $p$, $\sigma_R$ does.
+
+\needspace{6\baselineskip}
+\task{3.}
+\begin{itemize}
+  \item[(a)] Grey cast iron is brittle: Rankine. $\sigma_R = 61.1 > \sigma_f = 60$: it breaks, just (safety factor
+    $60 / 61.1 = 0.98$). The crack opens perpendicular to the direction of $\sigma_1$.
+  \item[(b)] Steel is ductile: Tresca. $\sigma_T = 92.2 > \sigma_y = 90$: it yields, just (safety factor
+    $90 / 92.2 = 0.98$). Rankine would give $61.1 < 90$ and call the steel safe: the wrong theory errs on the unsafe
+    side, because the compression $\sigma_3 = -31.1$ adds to the shear.
+\end{itemize}
+
+%% ====================================================================== Exercise 3
+\exercise{Exercise 3: Rankine and Tresca}
+
+\task{1.} $\sigma_R = \sigma_1$ and $\sigma_T = \sigma_1 - \sigma_3$ with the principal stresses ordered:
+
+\begin{center}
+\begin{tabular}{lccc}
+  \toprule
+  state & $(\sigma_1, \sigma_2, \sigma_3)$ & $\sigma_R$ & $\sigma_T$ \\
+  \midrule
+  tension test & $(\sigma, 0, 0)$ & $\sigma$ & $\sigma$ \\
+  equibiaxial tension & $(\sigma, \sigma, 0)$ & $\sigma$ & $\sigma$ \\
+  hydrostatic tension & $(\sigma, \sigma, \sigma)$ & $\sigma$ & $0$ \\
+  hydrostatic pressure & $(-p, -p, -p)$ & $-p$ & $0$ \\
+  \bottomrule
+\end{tabular}
+\end{center}
+
+In the tension test both are $\sigma$ by construction, and in equibiaxial tension they agree as well (the thin ball of
+the slides). They differ in hydrostatic tension: Rankine predicts failure at $\sigma = \sigma_f$, a crack can open;
+Tresca never, because no plane has a shear stress, so nothing can slip. Under hydrostatic pressure neither predicts
+failure: $\sigma_R = -p < 0$ is no tension, and $\sigma_T = 0$.
+
+\task{2.} If $\sigma v = \lambda v$, then $(\sigma - p I)\, v = (\lambda - p)\, v$: $\sigma - pI$ has the same principal
+directions, and every principal stress is shifted by $-p$, so their order stays. Hence
+\[
+  \sigma_R \;\to\; \sigma_1 - p , \qquad \sigma_T \;\to\; (\sigma_1 - p) - (\sigma_3 - p) = \sigma_1 - \sigma_3 .
+\]
+$\sigma_R$ changes, $\sigma_T$ does not: Tresca depends only on the deviator $s$, which $-pI$ leaves unchanged.
+In Mohr's circles: the circles shift along the $\sigma$-axis and keep their size.
+
+\task{3.} Pure shear in the $x$--$y$ plane, $\sigma = \begin{pmatrix} 0 & \tau & 0 \\ \tau & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$,
+has the principal stresses $(\tau, 0, -\tau)$ with the directions $(1, 1, 0)/\sqrt2$, $e_z$ and $(1, -1, 0)/\sqrt2$:
+tension and compression at $45^\circ$.
+\begin{itemize}
+  \item Steel, Tresca: $\sigma_T = 2\tau = \sigma_y$, it yields at $\tau = \sigma_y / 2$. The largest shear acts on the
+    cross sections of the shaft: a twisted steel bar breaks with a flat, smooth face.
+  \item Chalk, Rankine: $\sigma_R = \tau = \sigma_f$, it breaks at $\tau = \sigma_f$. The crack opens perpendicular to
+    the tension at $45^\circ$ to the axis: a twisted piece of chalk breaks along a helix.
+\end{itemize}
 
 \end{document}
