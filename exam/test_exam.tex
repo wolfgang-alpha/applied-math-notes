@@ -37,8 +37,9 @@ Grades: 6 points: 1 \;·\; 5 points: 2 \;·\; 4 points: 3 \;·\; 3 points: 4 \;�
 
 A beam of the length $L$ occupies $\Omega = (0, L)$. At its left end it is clamped, with the boundary
 conditions $u(0) = 0$ and $u'(0) = 0$; its right end $\Gamma = \{L\}$ is free. The beam carries its own weight (density $\rho$, cross section $A$, gravity $g$) and the
-force $P$ at $\Gamma$. With the bending stiffness $EI$, the total potential energy of a deflection $u(x)$ is
+force $P$ at $\Gamma$. With the bending stiffness $EI$, the deflection $u(x)$ minimizes the total potential energy:
 \[
+  \min_{u(x)} \; \Pi(u), \qquad
   \Pi(u) = \int_0^L \tfrac12\, EI\, (u'')^2 \, dx \;-\; \int_0^L \rho g A\, u \, dx \;-\; P\, u(L) .
 \]
 
@@ -95,10 +96,10 @@ force $P$ at $\Gamma$. With the bending stiffness $EI$, the total potential ener
     conditions? Derive the two missing boundary conditions on $\Gamma$ and say of which kind they are. Write down the
     complete boundary value problem: the equation of item 1 and all four boundary conditions, each with the part of
     the boundary where it holds ($\Gamma$ or the left end $\partial\Omega \setminus \Gamma$).\\
-    {\small Hint: With $O(A) = 2s$ and $m = s - 1$, a condition on the derivative $u^{(c)}$ is a Dirichlet condition
+    {\small Hint: With the order $O = 2s$ of the operator on the left-hand side of the equation and $m = s - 1$, a condition on the derivative $u^{(c)}$ is a Dirichlet condition
     if $c \le m$ and a Neumann condition if $c > m$. The missing conditions follow from the boundary terms of
     item 1.}
-    \solution{$O(A) = 4 = 2s$, so $s = 2$ and $m = 1$. Conditions on $u$ and $u'$ ($c = 0, 1$) are
+    \solution{The operator on the left-hand side has the order $O = 4 = 2s$, so $s = 2$ and $m = 1$. Conditions on $u$ and $u'$ ($c = 0, 1$) are
     \textcolor{dir}{Dirichlet} conditions, conditions on $u''$ and $u'''$ ($c = 2, 3$) are \textcolor{neu}{Neumann}
     conditions. \textcolor{dir}{Dirichlet} at $x = 0$: the given conditions $u(0) = 0$ and $u'(0) = 0$. Where $u$ is prescribed, the test
     functions vanish: $v(0) = 0$ and $v'(0) = 0$.
@@ -191,9 +192,9 @@ One or two sentences each are enough. The point is given for at least three corr
     \solution{The hat functions have small supports: $K_{ij} = a(\varphi_j, \varphi_i) \ne 0$ only if the nodes $i$
     and $j$ belong to a common element. In 1D a node has two neighbours: at most 3 entries per row, the matrix
     is tridiagonal.}
-  \item For which operators $A$ is there a quadratic potential energy $\Pi$? How are the Ritz method
+  \item For which operators is there a quadratic potential energy $\Pi$? How are the Ritz method
     (minimize $\Pi$) and the Galerkin method related?
-    \solution{For linear, symmetric and positive $A$: then $\Pi(u) = \tfrac12\, a(u, u) - L(u)$ (nonlinear problems
+    \solution{For linear, symmetric and positive operators: then $\Pi(u) = \tfrac12\, a(u, u) - L(u)$ (nonlinear problems
     can have an energy too, but not a quadratic one). Inserting
     $u_h = \sum_i U_i\, \varphi_i$ gives $\Pi(U) = \tfrac12\, U^T K\, U - U^T F$; its minimum, $K\, U = F$, is the
     Galerkin system: both methods give the same $u_h$.}
