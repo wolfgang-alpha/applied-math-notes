@@ -1,0 +1,31 @@
+% Preamble of the test exam (included by test_exam.tex); the colours are those of the slides.
+\documentclass[11pt, a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath, amssymb, mathtools}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{dir}{HTML}{2A78D6}
+\definecolor{neu}{HTML}{EB6834}
+\definecolor{ink}{HTML}{1D2433}
+\definecolor{ink2}{HTML}{52514E}
+\definecolor{hair}{HTML}{C3C2B7}
+\definecolor{sol}{HTML}{1C5CAB}
+
+\setlength{\parskip}{0.6em}
+\setlist[enumerate]{label=\arabic*., leftmargin=*, itemsep=0.4em}
+
+% solutions: test_exam_solutions.tex defines \withsolutions as true before it inputs test_exam.tex
+\newif\ifsolutions
+\newcommand{\solution}[1]{\ifsolutions\par\smallskip{\color{sol}\textbf{Solution.}\ #1}\par\fi}
+\newcommand{\pts}[1]{\textbf{[#1\,P]}\ }
+\newcommand{\exercise}[2]{\needspace{8\baselineskip}\section*{#1 \hfill\normalsize (#2)}}

@@ -1,0 +1,187 @@
+% Test exam, chapters 1-4. Compile this file for the exam, test_exam_solutions.tex for the exam with solutions.
+\providecommand{\withsolutions}{false}
+\input{preamble}
+\csname solutions\withsolutions\endcsname
+
+\begin{document}
+
+{\small\color{ink2}\textsc{Applied math notes}}\par\vspace{-0.4em}
+{\LARGE\bfseries Test exam\ifsolutions: solutions\fi}\par\vspace{0.1em}
+{\large Chapters 1--4 \;·\; 90 minutes \;·\; 6 points}\par\vspace{0.8em}
+
+\ifsolutions\else
+\begin{tabular}{@{}p{0.48\textwidth}p{0.42\textwidth}@{}}
+  Name: \hrulefill & Student number: \hrulefill
+\end{tabular}
+
+Allowed: a pocket calculator and one handwritten A4 sheet. Write your answers on separate sheets, with your name on
+each. Give the steps, not only the results.
+
+\begin{center}
+\begin{tabular}{lccc}
+  \toprule
+  Exercise & 1 & 2 & $\sum$ \\
+  \midrule
+  Points & 5 & 1 & 6 \\
+  Achieved & & & \\[0.6em]
+  \bottomrule
+\end{tabular}
+\end{center}
+\fi
+
+Grades: 6 points: 1 \;·\; 5 points: 2 \;·\; 4 points: 3 \;·\; 3 points: 4 \;·\; fewer: 5.
+
+%% ====================================================================== Exercise 1
+\exercise{Exercise 1: The Ritz method for a cantilever beam}{5 points}
+
+A beam of the length $L$ occupies $\Omega = (0, L)$. It is clamped at its left end $x = 0$, and its right end
+$\Gamma = \{L\}$ is free. The beam carries its own weight (density $\rho$, cross section $A$, gravity $g$) and the
+force $P$ at $\Gamma$. With the bending stiffness $EI$, the total potential energy of a deflection $u(x)$ is
+\[
+  \Pi(u) = \int_0^L \tfrac12\, EI\, (u'')^2 \, dx \;-\; \int_0^L \rho g A\, u \, dx \;-\; P\, u(L) .
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=stealth, scale=0.9]
+  \fill[pattern=north east lines, pattern color=ink2] (-0.35, -0.7) rectangle (0, 1.0);
+  \draw[ink, thick] (0, -0.7) -- (0, 1.0);
+  \draw[ink, thick, fill=hair!40] (0, 0) rectangle (6, 0.18);
+  \draw[ink2] (0.25, 0.8) -- (5.75, 0.8);
+  \foreach \x in {0.25, 0.75, ..., 5.75} \draw[->, ink2] (\x, 0.8) -- (\x, 0.24);
+  \node[ink2, above] at (3, 0.8) {$\rho g A$};
+  \draw[->, neu, very thick] (6, 1.6) -- (6, 0.25) node[pos=0, above, neu] {$P$};
+  \node[ink, right] at (6.1, 0.09) {$\Gamma$};
+  \draw[->, ink2] (0, -1.1) -- (6.8, -1.1) node[right] {$x$};
+  \draw[ink2] (6, -1.0) -- (6, -1.2) node[below] {$L$};
+  \node[ink2, below] at (0, -1.2) {$0$};
+  \draw[->, ink2] (-0.9, 0.09) -- (-0.9, -0.8) node[below] {$u$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}
+  \item \pts{1} Which differential equation does $u$ satisfy in $\Omega$? Derive it from $\Pi$ and write it down
+    together with the domain where it holds.\\
+    {\small Hint: Either compute the first variation $\delta\Pi(u; v) = \frac{d}{d\xi}\, \Pi(u + \xi v)\big|_{\xi = 0}$
+    and integrate by parts twice; keep the boundary terms, you need them in item 2. Or apply the Euler--Lagrange
+    equation, which for an energy density $\mathcal{L}(x, u, u', u'')$ reads
+    $\dfrac{\partial \mathcal{L}}{\partial u} - \Big(\dfrac{\partial \mathcal{L}}{\partial u'}\Big)'
+    + \Big(\dfrac{\partial \mathcal{L}}{\partial u''}\Big)'' = 0$.}
+    \solution{First variation:
+    \[
+      \delta\Pi(u; v) = \int_0^L EI\, u''\, v'' \, dx - \int_0^L \rho g A\, v \, dx - P\, v(L) = 0
+      \qquad \text{for all admissible } v .
+    \]
+    Integrating by parts twice, $\int_0^L EI\, u'' v'' \, dx = \big[EI\, u'' v'\big]_0^L - \big[EI\, u''' v\big]_0^L
+    + \int_0^L EI\, u'''' v \, dx$, gives
+    \[
+      \int_0^L \big( EI\, u'''' - \rho g A \big)\, v \, dx
+      + \big[ EI\, u''\, v' \big]_0^L - \big[ EI\, u'''\, v \big]_0^L - P\, v(L) = 0 .
+    \]
+    For all $v$ that vanish with $v'$ at both ends, only the integral is left, so its bracket must vanish:
+    \[
+      EI\, u'''' = \rho g A \qquad \text{in } \Omega = (0, L) .
+    \]
+    Or with Euler--Lagrange: $\mathcal{L} = \tfrac12\, EI\, (u'')^2 - \rho g A\, u$, so
+    $\partial \mathcal{L} / \partial u = -\rho g A$, $\partial \mathcal{L} / \partial u' = 0$ and
+    $\partial \mathcal{L} / \partial u'' = EI\, u''$; then $-\rho g A + (EI\, u'')'' = 0$ gives the same equation.
+    For the point: the equation together with ``in $\Omega = (0, L)$''.}
+
+  \item \pts{1} Which boundary conditions are Dirichlet (essential) conditions, which are Neumann (natural) conditions?
+    Write down the complete boundary value problem: the equation of item 1 and all four boundary conditions, each with
+    the part of the boundary where it holds ($\Gamma$ or the left end $\partial\Omega \setminus \Gamma$).\\
+    {\small Hint: With $O(A) = 2s$ and $m = s - 1$, a condition on the derivative $u^{(c)}$ is a Dirichlet condition
+    if $c \le m$ and a Neumann condition if $c > m$. The Dirichlet conditions say how the beam is held; the Neumann
+    conditions follow from the boundary terms of item 1.}
+    \solution{$O(A) = 4 = 2s$, so $s = 2$ and $m = 1$. Conditions on $u$ and $u'$ ($c = 0, 1$) are
+    \textcolor{dir}{Dirichlet}: the clamping, $u = u' = 0$ at $x = 0$; the test functions satisfy $v = v' = 0$ there. Conditions on $u''$ and $u'''$ ($c = 2, 3$) are \textcolor{neu}{Neumann}: with $v(0) = v'(0) = 0$ the
+    boundary terms of item 1 are $EI\, u''(L)\, v'(L) - \big(EI\, u'''(L) + P\big)\, v(L) = 0$ for arbitrary $v(L)$
+    and $v'(L)$, so $EI\, u''(L) = 0$ (no bending moment at the free end) and $-EI\, u'''(L) = P$ (the shear force
+    carries $P$). The boundary value problem:
+    \[
+      \begin{aligned}
+        EI\, u'''' &= \rho g A && \text{in } \Omega = (0, L), \\
+        u = 0, \quad u' &= 0 && \text{on } \partial\Omega \setminus \Gamma = \{0\}
+          \quad \text{\color{dir}(Dirichlet)}, \\
+        EI\, u'' = 0, \quad -EI\, u''' &= P && \text{on } \Gamma = \{L\}
+          \quad \text{\color{neu}(Neumann)}.
+      \end{aligned}
+    \]
+    For the point: all four conditions, each with its kind and the part of the boundary where it holds.}
+
+  \item \pts{1} Make a polynomial ansatz $u_h(x)$ for the deflection: of the lowest degree that can represent the
+    exact solution, and such that it satisfies the Dirichlet conditions of item 2. How many unknown coefficients does
+    it have? Explain your choice.\\
+    {\small Hint: Which degree has a polynomial whose fourth derivative is a constant?}
+    \solution{$u'''' = \rho g A / EI$ is a constant, so the exact solution is a polynomial of degree 4,
+    $u = a_0 + a_1 x + a_2 x^2 + a_3 x^3 + a_4 x^4$. The Dirichlet conditions give $u(0) = a_0 = 0$ and
+    $u'(0) = a_1 = 0$. The ansatz
+    \[
+      u_h = c_1\, x^2 + c_2\, x^3 + c_3\, x^4
+    \]
+    has three unknowns. The Neumann conditions are not imposed: they come out of the minimization. (A higher
+    degree is also correct, only more work; its extra coefficients come out as zero. The cubic $c_1 x^2 + c_2 x^3$
+    cannot represent $x^4$: no point here, and item 4 then gives only an approximation.) For the point: the degree
+    with its reason, and the Dirichlet conditions built in.}
+
+  \item \pts{2} From here on, $L = 1$, $EI = 1$, $\rho g A = 24$ and $P = 6$. Insert your ansatz into $\Pi$ and
+    evaluate the integrals, so that $\Pi$ becomes a function of the coefficients. Then minimize $\Pi$: set its partial
+    derivatives to zero and solve the linear system.\\
+    {\small Check: your $u_h$ should satisfy the equation of item 1 and the Neumann conditions of item 2.}
+    \solution{$u_h'' = 2c_1 + 6c_2 x + 12 c_3 x^2$ and
+    \[
+      \int_0^1 \tfrac12\, (u_h'')^2 \, dx = 2 c_1^2 + 6 c_2^2 + \tfrac{72}{5}\, c_3^2 + 6 c_1 c_2 + 8 c_1 c_3
+        + 18 c_2 c_3 .
+    \]
+    The loads: $\int_0^1 24\, u_h \, dx = 8 c_1 + 6 c_2 + \tfrac{24}{5}\, c_3$ and $6\, u_h(1) = 6 c_1 + 6 c_2 + 6 c_3$, so
+    \[
+      \Pi(c_1, c_2, c_3) = 2 c_1^2 + 6 c_2^2 + \tfrac{72}{5}\, c_3^2 + 6 c_1 c_2 + 8 c_1 c_3 + 18 c_2 c_3
+        - 14 c_1 - 12 c_2 - \tfrac{54}{5}\, c_3 \quad \text{[1~P]}.
+    \]
+    The partial derivatives vanish at the minimum:
+    \[
+      \underbrace{\begin{pmatrix} 4 & 6 & 8 \\ 6 & 12 & 18 \\ 8 & 18 & \tfrac{144}{5} \end{pmatrix}}_{\underline{\underline{K}}}
+      \begin{pmatrix} c_1 \\ c_2 \\ c_3 \end{pmatrix}
+      = \underbrace{\begin{pmatrix} 14 \\ 12 \\ \tfrac{54}{5} \end{pmatrix}}_{\underline{F}} .
+    \]
+    Divided by $2$, $6$ and $\tfrac25$: $\;2c_1 + 3c_2 + 4c_3 = 7$, $\;c_1 + 2c_2 + 3c_3 = 2$,
+    $\;20 c_1 + 45 c_2 + 72 c_3 = 27$. The second gives $c_1 = 2 - 2c_2 - 3c_3$; inserted in the first,
+    $c_2 = -3 - 2c_3$; both inserted in the third, $2 c_3 = 2$. So
+    \[
+      c_3 = 1, \quad c_2 = -5, \quad c_1 = 9, \qquad u_h = 9 x^2 - 5 x^3 + x^4 \quad \text{[1~P]}.
+    \]
+    The check: $u_h'''' = 24 = \rho g A / EI$; $u_h'' = 18 - 30x + 12x^2$ gives $u_h''(1) = 0$, and
+    $u_h''' = -30 + 24x$ gives $-u_h'''(1) = 6 = P$. With the Dirichlet conditions built in, $u_h$ solves the whole
+    boundary value problem: it is the exact solution, because the exact solution lies in the ansatz space and Ritz
+    finds the minimizer of $\Pi$ there. The tip deflection is $u_h(1) = 9 - 5 + 1 = 5$
+    $\big(= \rho g A L^4 / (8 EI) + P L^3 / (3 EI) = 3 + 2\big)$.}
+\end{enumerate}
+
+%% ====================================================================== Exercise 2
+\exercise{Exercise 2: Theory}{1 point}
+
+Two or three sentences each are enough. The point is given for at least four correct answers.
+\begin{enumerate}[label=(\alph*)]
+  \item Why is the stiffness matrix $\underline{\underline{K}}$ of linear finite elements sparse? How many nonzero
+    entries does a row have in 1D?
+    \solution{The hat functions have small supports: $K_{ij} = a(\varphi_j, \varphi_i) \ne 0$ only if the nodes $i$
+    and $j$ belong to a common element. In 1D a node has two neighbours: at most 3 entries per row, the matrix
+    is tridiagonal.}
+  \item How does the number of CG iterations (without preconditioner) change when the element size $h$ is halved?
+    Why?
+    \solution{It roughly doubles: the condition number grows like $\kappa \sim h^{-2}$, and the number of
+    iterations like $\sqrt{\kappa} \sim h^{-1}$.}
+  \item For which operators $A$ is there a total potential energy $\Pi$? How are the Ritz method (minimize $\Pi$)
+    and the Galerkin method related?
+    \solution{For linear, symmetric and positive $A$: then $\Pi(u) = \tfrac12\, a(u, u) - L(u)$. Inserting
+    $u_h = \sum_i U_i\, \varphi_i$ gives $\Pi(U) = \tfrac12\, U^T K\, U - U^T F$; its minimum, $K\, U = F$, is the
+    Galerkin system: both methods give the same $u_h$.}
+  \item What are the principal stresses of a stress tensor $\sigma$, and how do you compute them?
+    \solution{The normal stresses on the planes without shear stress: the eigenvalues of $\sigma$, from
+    $\det(\sigma - \lambda I) = 0$; the eigenvectors are the normals of these planes.}
+  \item Which failure theory do you use for steel, which for cast iron? Why does a hydrostatic pressure
+    $\sigma = -p I$ not make steel yield?
+    \solution{Steel is ductile: Tresca; cast iron is brittle: Rankine. Under $-pI$ all principal stresses are
+    $-p$, so $\sigma_T = \sigma_1 - \sigma_3 = 0$: there is no shear.}
+\end{enumerate}
+
+\end{document}
