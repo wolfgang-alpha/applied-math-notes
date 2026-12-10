@@ -2,6 +2,7 @@
 \providecommand{\withsolutions}{false}
 \input{preamble}
 \csname solutions\withsolutions\endcsname
+\ifsolutions\setlength{\parskip}{0.4em}\fi
 
 \begin{document}
 
@@ -34,8 +35,8 @@ Grades: 6 points: 1 \;·\; 5 points: 2 \;·\; 4 points: 3 \;·\; 3 points: 4 \;�
 %% ====================================================================== Exercise 1
 \exercise{Exercise 1: The Ritz method for a cantilever beam}{5 points}
 
-A beam of the length $L$ occupies $\Omega = (0, L)$. It is clamped at its left end $x = 0$, and its right end
-$\Gamma = \{L\}$ is free. The beam carries its own weight (density $\rho$, cross section $A$, gravity $g$) and the
+A beam of the length $L$ occupies $\Omega = (0, L)$. At its left end it is clamped, with the boundary
+conditions $u(0) = 0$ and $u'(0) = 0$; its right end $\Gamma = \{L\}$ is free. The beam carries its own weight (density $\rho$, cross section $A$, gravity $g$) and the
 force $P$ at $\Gamma$. With the bending stiffness $EI$, the total potential energy of a deflection $u(x)$ is
 \[
   \Pi(u) = \int_0^L \tfrac12\, EI\, (u'')^2 \, dx \;-\; \int_0^L \rho g A\, u \, dx \;-\; P\, u(L) .
@@ -77,39 +78,63 @@ force $P$ at $\Gamma$. With the bending stiffness $EI$, the total potential ener
       \int_0^L \big( EI\, u'''' - \rho g A \big)\, v \, dx
       + \big[ EI\, u''\, v' \big]_0^L - \big[ EI\, u'''\, v \big]_0^L - P\, v(L) = 0 .
     \]
-    For all $v$ that vanish with $v'$ at both ends, only the integral is left, so its bracket must vanish:
+    For the integral over $\Omega = (0, L)$ to vanish for all $v$, we require the term in brackets to be zero. Then
+    the integral is zero for all $v$, and the strong form in $\Omega$ reads
     \[
       EI\, u'''' = \rho g A \qquad \text{in } \Omega = (0, L) .
     \]
+    The boundary terms that are left give the Neumann conditions (item 2).
+
     Or with Euler--Lagrange: $\mathcal{L} = \tfrac12\, EI\, (u'')^2 - \rho g A\, u$, so
     $\partial \mathcal{L} / \partial u = -\rho g A$, $\partial \mathcal{L} / \partial u' = 0$ and
     $\partial \mathcal{L} / \partial u'' = EI\, u''$; then $-\rho g A + (EI\, u'')'' = 0$ gives the same equation.
+
     For the point: the equation together with ``in $\Omega = (0, L)$''.}
 
-  \item \pts{1} Which boundary conditions are Dirichlet (essential) conditions, which are Neumann (natural) conditions?
-    Write down the complete boundary value problem: the equation of item 1 and all four boundary conditions, each with
-    the part of the boundary where it holds ($\Gamma$ or the left end $\partial\Omega \setminus \Gamma$).\\
+  \item \pts{1} Are the given conditions $u(0) = 0$ and $u'(0) = 0$ Dirichlet (essential) or Neumann (natural)
+    conditions? Derive the two missing boundary conditions on $\Gamma$ and say of which kind they are. Write down the
+    complete boundary value problem: the equation of item 1 and all four boundary conditions, each with the part of
+    the boundary where it holds ($\Gamma$ or the left end $\partial\Omega \setminus \Gamma$).\\
     {\small Hint: With $O(A) = 2s$ and $m = s - 1$, a condition on the derivative $u^{(c)}$ is a Dirichlet condition
-    if $c \le m$ and a Neumann condition if $c > m$. The Dirichlet conditions say how the beam is held; the Neumann
-    conditions follow from the boundary terms of item 1.}
+    if $c \le m$ and a Neumann condition if $c > m$. The missing conditions follow from the boundary terms of
+    item 1.}
     \solution{$O(A) = 4 = 2s$, so $s = 2$ and $m = 1$. Conditions on $u$ and $u'$ ($c = 0, 1$) are
-    \textcolor{dir}{Dirichlet}: the clamping, $u = u' = 0$ at $x = 0$; the test functions satisfy $v = v' = 0$ there. Conditions on $u''$ and $u'''$ ($c = 2, 3$) are \textcolor{neu}{Neumann}: with $v(0) = v'(0) = 0$ the
-    boundary terms of item 1 are $EI\, u''(L)\, v'(L) - \big(EI\, u'''(L) + P\big)\, v(L) = 0$ for arbitrary $v(L)$
-    and $v'(L)$, so $EI\, u''(L) = 0$ (no bending moment at the free end) and $-EI\, u'''(L) = P$ (the shear force
-    carries $P$). The boundary value problem:
+    \textcolor{dir}{Dirichlet} conditions, conditions on $u''$ and $u'''$ ($c = 2, 3$) are \textcolor{neu}{Neumann}
+    conditions. \textcolor{dir}{Dirichlet} at $x = 0$: the given conditions $u(0) = 0$ and $u'(0) = 0$. Where $u$ is prescribed, the test
+    functions vanish: $v(0) = 0$ and $v'(0) = 0$.
+
+    \textcolor{neu}{Neumann} on $\Gamma$: take the variational form of item 1, integrated by parts twice. By item 1
+    its integral over $\Omega$ is zero, so only the boundary terms are left. Evaluated at $0$ and $L$:
+    \[
+      EI\, u''(L)\, v'(L) - EI\, u''(0)\, v'(0) - EI\, u'''(L)\, v(L) + EI\, u'''(0)\, v(0) - P\, v(L) = 0 .
+    \]
+    With $v(0) = v'(0) = 0$ the terms at $x = 0$ drop out. Sorted by $v'(L)$ and $v(L)$:
+    \[
+      EI\, u''(L)\; v'(L) \;-\; \big( EI\, u'''(L) + P \big)\; v(L) = 0 .
+    \]
+    On $\Gamma$ the values $v(L)$ and $v'(L)$ are arbitrary and independent of each other, so both factors must be
+    zero:
+    \[
+      \begin{aligned}
+        -EI\, u'''(L) &= P && \text{Neumann with the load $P$: the shear force carries $P$,} \\
+        EI\, u''(L) &= 0 && \text{homogeneous Neumann: no bending moment at the free end.}
+      \end{aligned}
+    \]
+    The second is the homogeneous form of a Neumann condition; with an end moment $M$ it would read
+    $EI\, u''(L) = M$. The boundary value problem:
     \[
       \begin{aligned}
         EI\, u'''' &= \rho g A && \text{in } \Omega = (0, L), \\
         u = 0, \quad u' &= 0 && \text{on } \partial\Omega \setminus \Gamma = \{0\}
-          \quad \text{\color{dir}(Dirichlet)}, \\
-        EI\, u'' = 0, \quad -EI\, u''' &= P && \text{on } \Gamma = \{L\}
-          \quad \text{\color{neu}(Neumann)}.
+          && \text{\color{dir}(Dirichlet)}, \\
+        -EI\, u''' &= P && \text{on } \Gamma = \{L\} && \text{\color{neu}(Neumann)}, \\
+        EI\, u'' &= 0 && \text{on } \Gamma = \{L\} && \text{\color{neu}(homogeneous Neumann)}.
       \end{aligned}
     \]
     For the point: all four conditions, each with its kind and the part of the boundary where it holds.}
 
   \item \pts{1} Make a polynomial ansatz $u_h(x)$ for the deflection: of the lowest degree that can represent the
-    exact solution, and such that it satisfies the Dirichlet conditions of item 2. How many unknown coefficients does
+    exact solution, and such that it satisfies the Dirichlet conditions $u(0) = u'(0) = 0$. How many unknown coefficients does
     it have? Explain your choice.\\
     {\small Hint: Which degree has a polynomial whose fourth derivative is a constant?}
     \solution{$u'''' = \rho g A / EI$ is a constant, so the exact solution is a polynomial of degree 4,
@@ -159,20 +184,17 @@ force $P$ at $\Gamma$. With the bending stiffness $EI$, the total potential ener
 %% ====================================================================== Exercise 2
 \exercise{Exercise 2: Theory}{1 point}
 
-Two or three sentences each are enough. The point is given for at least four correct answers.
+One or two sentences each are enough. The point is given for at least three correct answers.
 \begin{enumerate}[label=(\alph*)]
   \item Why is the stiffness matrix $\underline{\underline{K}}$ of linear finite elements sparse? How many nonzero
     entries does a row have in 1D?
     \solution{The hat functions have small supports: $K_{ij} = a(\varphi_j, \varphi_i) \ne 0$ only if the nodes $i$
     and $j$ belong to a common element. In 1D a node has two neighbours: at most 3 entries per row, the matrix
     is tridiagonal.}
-  \item How does the number of CG iterations (without preconditioner) change when the element size $h$ is halved?
-    Why?
-    \solution{It roughly doubles: the condition number grows like $\kappa \sim h^{-2}$, and the number of
-    iterations like $\sqrt{\kappa} \sim h^{-1}$.}
-  \item For which operators $A$ is there a total potential energy $\Pi$? How are the Ritz method (minimize $\Pi$)
-    and the Galerkin method related?
-    \solution{For linear, symmetric and positive $A$: then $\Pi(u) = \tfrac12\, a(u, u) - L(u)$. Inserting
+  \item For which operators $A$ is there a quadratic potential energy $\Pi$? How are the Ritz method
+    (minimize $\Pi$) and the Galerkin method related?
+    \solution{For linear, symmetric and positive $A$: then $\Pi(u) = \tfrac12\, a(u, u) - L(u)$ (nonlinear problems
+    can have an energy too, but not a quadratic one). Inserting
     $u_h = \sum_i U_i\, \varphi_i$ gives $\Pi(U) = \tfrac12\, U^T K\, U - U^T F$; its minimum, $K\, U = F$, is the
     Galerkin system: both methods give the same $u_h$.}
   \item What are the principal stresses of a stress tensor $\sigma$, and how do you compute them?
@@ -183,5 +205,8 @@ Two or three sentences each are enough. The point is given for at least four cor
     \solution{Steel is ductile: Tresca; cast iron is brittle: Rankine. Under $-pI$ all principal stresses are
     $-p$, so $\sigma_T = \sigma_1 - \sigma_3 = 0$: there is no shear.}
 \end{enumerate}
+
+\medskip
+\noindent\textbf{Hint} (exercise 1, item 4): $\;(a + b + c)^2 = a^2 + b^2 + c^2 + 2ab + 2ac + 2bc$.
 
 \end{document}
