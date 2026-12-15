@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The principal directions of a circling shear stress</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#191919);--ink:light-dark(#191919,#efefef);--mute:light-dark(#5e5e5e,#a6a6a6);
+--line:light-dark(#c2c2c2,#4d4d4d);--tau:light-dark(#257de0,#338ced);--v1:light-dark(#f47230,#e76624);--disk:light-dark(#eef5fd,#1d2732);--side:light-dark(#dfecfb,#22303f);--band:light-dark(#eef5fd,#1d2732)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+section>*,header>*{max-width:1120px;margin-inline:auto}
+header{padding-bottom:0}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:800;margin-block:0 12px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;margin:0 0 12px}
+h3{font-size:17px;font-weight:600;margin:0;line-height:1.35}
+p{max-width:66ch;margin:0 0 12px}header p{margin-inline:auto;max-width:1120px}header p span{display:block;max-width:66ch}
+i{font-family:"STIX Two Text","Cambria Math",Georgia,serif;font-size:1.06em}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 40px;align-items:center}
+.disks{align-items:start}
+figure{margin:0}figcaption{display:flex;gap:10px;align-items:baseline}
+.key{flex:none;width:22px;height:4px;border-radius:2px;transform:translateY(-4px)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+#a,#b{cursor:crosshair;touch-action:pan-y;border-radius:8px}#c{cursor:grab;touch-action:pan-y;max-width:460px;margin-inline:auto}
+svg:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+svg text{fill:var(--ink);font:16px system-ui,sans-serif;paint-order:stroke;stroke:var(--halo,var(--disk));stroke-width:4px;stroke-linejoin:round}
+svg text.m{font:italic 19px "STIX Two Text","Cambria Math",Georgia,serif}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px 24px;margin-block:16px 8px;padding-block:14px;border-block:1px solid var(--line)}
+dt{color:var(--mute);font-size:14px}dd{margin:0;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctl{display:flex;flex-wrap:wrap;gap:0 28px}label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+input{accent-color:var(--v1);width:20px;height:20px;margin:0}input[type=range]{width:min(260px,100%);height:44px}
+.band{background:var(--band)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:24px 32px}
+.steps p{margin:6px 0 0}.eq{font:italic 19px/1.6 "STIX Two Text","Cambria Math",Georgia,serif;margin:8px 0 0}.eq b{font-weight:600}
+sub,sup{line-height:0;font-size:.72em}
+small{font-size:14px;color:var(--mute)}
+</style></head><body>
+<header>
+<h1>The eigenvectors spiral outward at 45°</h1>
+<p><span>In the local basis (<i>e<sub>r</sub></i>, <i>e<sub>φ</sub></i>), the largest eigenvalue of <i>σ</i> is <i>λ</i>₁ = <i>τ</i>(<i>r</i>). Its eigenvector <i>v</i>₁ always sits halfway between “outward” and “counter-clockwise”. The radius changes its strength, never its angle to the radius.</span></p>
+</header>
+<section style="padding-top:20px">
+<div class="two disks">
+<figure><figcaption><span class="key" style="background:var(--tau)"></span><h3>The field <i>τ</i>(<i>r</i>) = <i>τ<sub>R</sub></i> · <i>r</i>/<i>R</i></h3></figcaption>
+<svg id="a" viewBox="0 0 400 400" tabindex="0" role="img" aria-label="Disk with counter-clockwise arrows growing linearly from zero at the centre to the maximum at the rim. Arrow keys move the probe."></svg></figure>
+<figure><figcaption><span class="key" style="background:var(--v1)"></span><h3>Eigenvector <i>v</i>₁ of the largest eigenvalue</h3></figcaption>
+<svg id="b" viewBox="0 0 400 400" tabindex="0" role="img" aria-label="Disk with eigenvector segments at 45 degrees to the radius, lying on logarithmic spirals. Arrow keys move the probe."></svg></figure>
+</div>
+<dl><div><dt>Probe radius <i>r</i>/<i>R</i></dt><dd id="or"></dd></div><div><dt>Probe angle <i>φ</i></dt><dd id="op"></dd></div><div><dt><i>λ</i>₁ = <i>τ</i>, in units of <i>τ<sub>R</sub></i></dt><dd id="ol"></dd></div><div><dt><i>v</i>₁ in (<i>x</i>, <i>y</i>)</dt><dd id="ov"></dd></div></dl>
+<div class="ctl"><label><input type="checkbox" id="scale" checked><span>Segment length follows <i>λ</i>₁</span></label><label><input type="checkbox" id="second"><span>Also show <i>v</i>₂ (<i>λ</i>₂ = −<i>τ</i>, grey)</span></label></div>
+<small>Move over either disk, or focus one and use the arrow keys. Segments have no arrowheads because <i>v</i> and −<i>v</i> are the same eigenvector.</small>
+</section>
+<section class="band"><div class="steps">
+<div><h3>Eigenvalues</h3><p class="eq">det(σ − λI) = λ² − τ² = 0<br>λ₁ = +τ, &nbsp;λ₂ = −τ</p></div>
+<div><h3>Eigenvector of <i>λ</i>₁</h3><p class="eq">v₁ = (e<sub>r</sub> + e<sub>φ</sub>)/√2<br>= (cos(φ+45°), sin(φ+45°))</p></div>
+<div><h3>Curves that follow <i>v</i>₁</h3><p class="eq">dr/dφ = r<br>r = r₀ e<sup>φ</sup></p><p>These are logarithmic spirals.</p></div>
+<div><h3>At the centre</h3><p>At <i>r</i> = 0, <i>σ</i> = 0. Every direction is then an eigenvector, so <i>v</i>₁ is undefined there.</p></div>
+</div></section>
+<section><div class="two">
+<svg id="c" viewBox="0 0 400 500" style="--halo:var(--side)" role="img" aria-label="Cylinder with counter-clockwise shear arrows on its top face and eigenvector segments following 45 degree helices on its side."></svg>
+<div><h2>If this is a twisted shaft, they become helices</h2>
+<p>A shear stress that circles the axis and grows linearly with <i>r</i> is the stress in a round bar under torsion. There, <i>τ</i> couples <i>e<sub>φ</sub></i> with the axis <i>e<sub>z</sub></i>, not with <i>e<sub>r</sub></i>.</p>
+<p>The matrix and eigenvalues stay the same, but <i>v</i>₁ = (<i>e<sub>φ</sub></i> + <i>e<sub>z</sub></i>)/√2 now leaves the plane. It winds around the bar as a 45° helix and marks the direction of greatest tension.</p>
+<p>Twist a stick of chalk and it breaks at right angles to <i>v</i>₁, which is why the crack is a 45° helix too.</p>
+<label for="turn">Turn</label><input type="range" id="turn" min="-180" max="180" value="0">
+</div></div></section>
+<script>{
+const $=id=>document.getElementById(id),P=Math.PI,C=200,K=166,N=24;
+const X=(x,y)=>[C+K*x,C-K*y],f=n=>n.toFixed(1);
+const ln=(p,q,c,w,o=1)=>`<line x1="${f(p[0])}" y1="${f(p[1])}" x2="${f(q[0])}" y2="${f(q[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity="${o}"/>`;
+const pl=(a,c,w,o=1)=>`<polyline points="${a.map(p=>f(p[0])+','+f(p[1])).join(' ')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"/>`;
+const arrow=(p,q,c,w,h)=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1])||1,u=(q[0]-p[0])/d,v=(q[1]-p[1])/d;h=Math.min(h,d*.6);const b=[q[0]-u*h,q[1]-v*h];
+ return ln(p,b,c,w)+`<polygon points="${f(q[0])},${f(q[1])} ${f(b[0]-v*h*.5)},${f(b[1]+u*h*.5)} ${f(b[0]+v*h*.5)},${f(b[1]-u*h*.5)}" fill="${c}"/>`};
+const txt=(p,s,c='m',a='middle')=>`<text class="${c}" x="${f(p[0])}" y="${f(p[1])}" text-anchor="${a}" dominant-baseline="middle">${s}</text>`;
+const sub=(a,b)=>`${a}<tspan dy="4" font-size="13">${b}</tspan>`;
+const disk=`<circle cx="${C}" cy="${C}" r="${K}" fill="var(--disk)" stroke="var(--line)"/>`;
+const rings=[[.2,6],[.4,12],[.6,12],[.8,24],[1,24]];
+let pr=.7,pp=35*P/180,az=0;
+// segment centred at (r,p), direction at angle t, length L (units of R)
+const seg=(r,p,t,L,c,w)=>{const x=r*Math.cos(p),y=r*Math.sin(p),u=L/2*Math.cos(t),v=L/2*Math.sin(t);return[X(x-u,y-v),X(x+u,y+v),c,w]};
+const spiral=(p0,s,r0,c,o)=>{const a=[];for(let i=0;i<=60;i++){const r=Math.exp(Math.log(r0)*i/60),p=p0+s*Math.log(r);a.push(X(r*Math.cos(p),r*Math.sin(p)))}return pl(a,c,1.2,o)};
+function draw(){
+ const sc=$('scale').checked,two=$('second').checked,cp=Math.cos(pp),sp=Math.sin(pp),at=X(pr*cp,pr*sp);
+ let a=disk;
+ for(const[r,n]of rings)for(let k=0;k<n;k++){const p=2*P*k/n,[s,e]=seg(r,p,p+P/2,.24*r);a+=arrow(s,e,'var(--tau)',2,9)}
+ const ta=X(pr*cp-.5*pr*sp,pr*sp+.5*pr*cp);
+ a+=ln(X(0,0),at,'var(--ink)',1.5)+arrow(at,ta,'var(--ink)',3,12)+`<circle cx="${f(at[0])}" cy="${f(at[1])}" r="5" fill="var(--ink)" stroke="var(--disk)" stroke-width="2"/>`+txt(X(pr*cp*.5+.07*sp,pr*sp*.5-.07*cp),'r')+txt(X(pr*cp-(.5*pr+.09)*sp,pr*sp+(.5*pr+.09)*cp),'τ');
+ $('a').innerHTML=a;
+ let b=disk;
+ const fam=(s,c,w,o)=>{for(let k=0;k<N;k++)b+=spiral(2*P*k/N,s,k%2?.5:.04,c,o);
+  for(const[r,n]of rings)for(let k=0;k<n;k++){const p=2*P*k/n+s*Math.log(r);b+=ln(...seg(r,p,p+s*P/4,.22*(sc?r:1),c,w))}};
+ if(two)fam(-1,'var(--mute)',2,.4);
+ fam(1,'var(--v1)',3.5,.5);
+ const tip=t=>X(pr*cp+.3*Math.cos(t),pr*sp+.3*Math.sin(t)),lab=t=>X(pr*cp+.4*Math.cos(t),pr*sp+.4*Math.sin(t));
+ b+=arrow(at,tip(pp),'var(--ink)',1.5,9)+arrow(at,tip(pp+P/2),'var(--ink)',1.5,9)+ln(at,tip(pp+P/4),'var(--ink)',7)+ln(at,tip(pp+P/4),'var(--v1)',4)
+  +`<circle cx="${f(at[0])}" cy="${f(at[1])}" r="5" fill="var(--ink)" stroke="var(--disk)" stroke-width="2"/>`+txt(lab(pp),sub('e','r'))+txt(lab(pp+P/2),sub('e','φ'))+txt(lab(pp+P/4),'v₁');
+ $('b').innerHTML=b;
+ const z=n=>(Math.abs(n)<.0005?0:n).toFixed(3).replace('-','−');
+ $('or').textContent=pr.toFixed(2);$('op').textContent=Math.round(pp*180/P)%360+'°';$('ol').textContent=pr.toFixed(2);
+ $('ov').textContent=pr<.005?'undefined':`(${z(Math.cos(pp+P/4))}, ${z(Math.sin(pp+P/4))})`;
+}
+for(const id of['a','b']){const s=$(id);
+ s.addEventListener('pointermove',e=>{const q=s.getBoundingClientRect(),x=((e.clientX-q.left)/q.width*400-C)/K,y=-((e.clientY-q.top)/q.height*400-C)/K;pr=Math.min(1,Math.hypot(x,y));pp=(Math.atan2(y,x)+2*P)%(2*P);draw()});
+ s.addEventListener('keydown',e=>{const d={ArrowUp:[.05,0],ArrowDown:[-.05,0],ArrowLeft:[0,5],ArrowRight:[0,-5]}[e.key];if(!d)return;e.preventDefault();pr=Math.max(0,Math.min(1,pr+d[0]));pp=(pp+d[1]*P/180+2*P)%(2*P);draw()})}
+$('scale').onchange=$('second').onchange=draw;
+// shaft: orthographic view, camera raised by el, axis z up
+const el=28*P/180,H=1.35,Q=128,ce=Math.cos(el),se=Math.sin(el);
+const V=(r,p,z)=>[200+Q*r*Math.cos(p+az),250-Q*(z*ce+r*Math.sin(p+az)*se)],front=p=>Math.sin(p+az)<-.04;
+function shaft(){
+ const rx=Q,ry=Q*se,yt=250-Q*H*ce,yb=250+Q*H*ce;
+ let s=`<path d="M${200-rx} ${yt}V${yb}A${rx} ${ry} 0 0 0 ${200+rx} ${yb}V${yt}Z" fill="var(--side)" stroke="var(--line)"/>`;
+ for(let k=0;k<8;k++){const c=2*P*k/8;let run=[];
+  for(let z=-H;z<=H+.001;z+=.03){const p=z+c;if(front(p))run.push(V(1,p,z));else{if(run.length>1)s+=pl(run,'var(--v1)',1.2,.6);run=[]}}
+  if(run.length>1)s+=pl(run,'var(--v1)',1.2,.6);
+  for(let z=-1.08;z<1.2;z+=.36){const g=[];for(let d=-.09;d<=.091;d+=.03)g.push([z+c+d,z+d]);if(g.every(q=>front(q[0])))s+=pl(g.map(q=>V(1,...q)),'var(--v1)',4)}}
+ s+=`<ellipse cx="200" cy="${yt}" rx="${rx}" ry="${ry}" fill="var(--bg)" stroke="var(--line)"/>`;
+ for(const[r,n]of[[.3,6],[.62,10],[.94,16]])for(let k=0;k<n;k++){const p=2*P*k/n,h=.17*r,x=r*Math.cos(p),y=r*Math.sin(p),g=t=>{const a=x-t*Math.sin(p),b=y+t*Math.cos(p);return V(Math.hypot(a,b),Math.atan2(b,a),H)};s+=arrow(g(-h),g(h),'var(--tau)',2,8)}
+ const p0=-P/2+.12,w=.27,sq=[[-w,-w],[w,-w],[w,w],[-w,w],[-w,-w]],zc=0;
+ if([p0-w,p0+w].every(front)){const a=[];for(let i=0;i<4;i++)for(let t=0;t<=1;t+=.25)a.push(V(1,p0+sq[i][0]+t*(sq[i+1][0]-sq[i][0]),zc+sq[i][1]+t*(sq[i+1][1]-sq[i][1])));
+  s+=`<polygon points="${a.map(q=>f(q[0])+','+f(q[1])).join(' ')}" fill="var(--side)" stroke="var(--ink)" stroke-width="1.5"/>`;
+  const o=V(1,p0-w,zc-w),d=[];for(let t=-w;t<=w+.001;t+=w/6)d.push(V(1,p0+t,zc+t));
+  s+=arrow(o,V(1,p0+w,zc-w),'var(--ink)',2,9)+arrow(o,V(1,p0-w,zc+w),'var(--ink)',2,9)+pl(d,'var(--v1)',5)
+   +txt(V(1,p0+w*.5,zc-w-.14),sub('e','φ'))+txt(V(1,p0-w-.16,zc+w*.6),sub('e','z'))+txt(V(1,p0+w+.12,zc+w+.1),'v₁')}
+ s+=`<g style="--halo:var(--bg)">${arrow([200,yt],[200,yt-Q*.62],'var(--ink)',1.5,9)}${txt([214,yt-Q*.56],'z')}${txt([200+rx+14,yt-6],'τ')}</g>`;
+ $('c').innerHTML=s}
+let drag=null;const c=$('c');
+c.addEventListener('pointerdown',e=>{drag=[e.clientX,az];c.setPointerCapture(e.pointerId)});
+c.addEventListener('pointermove',e=>{if(!drag)return;az=drag[1]+(e.clientX-drag[0])*.01;az=Math.atan2(Math.sin(az),Math.cos(az));$('turn').value=Math.round(az*180/P);shaft()});
+for(const t of['pointerup','pointercancel'])c.addEventListener(t,()=>drag=null);
+$('turn').oninput=e=>{az=e.target.value*P/180;shaft()};
+draw();shaft();
+}</script></body></html>
