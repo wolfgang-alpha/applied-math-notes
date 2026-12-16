@@ -22,6 +22,7 @@ The notebooks are stored with their outputs, so they can be read on GitHub witho
 | 2. The finite element method | [PDF](slides/chapter02.pdf), [HTML](slides/chapter02.html) |
 | 3. Minimum potential energy | [PDF](slides/chapter03.pdf), [HTML](slides/chapter03.html) |
 | 4. Stress and failure | [PDF](slides/chapter04.pdf), [HTML](slides/chapter04.html) |
+| 5. Modal decomposition | [PDF](slides/chapter05.pdf), [HTML](slides/chapter05.html) |
 
 The PDFs can be read on GitHub; the HTML decks are for presenting (they work offline after cloning; `slides/lib`
 bundles reveal.js, MathJax and the fonts with their licenses).
@@ -41,6 +42,8 @@ with a film of the total potential energy falling to its minimum (to chapter 3) 
 inextensible rope with a Lagrange multiplier for its length, the force at the supports from the equilibrium of forces,
 and stress and strain of a real steel rope compared with failure ([LaTeX source](examples/hanging_rope/hanging_rope.tex),
 [numbers](examples/hanging_rope/hanging_rope.py)).
+[A real tuning fork](examples/tuning_fork), the experiment of chapter 5: record it, measure it, weigh it, and build a finite
+element model that sounds the same.
 
 ## Running the notebooks with Docker
 
