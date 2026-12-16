@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record a tuning fork</title>
+<!-- Records with the microphone of the laptop and saves a WAV file for tuning_fork.ipynb. Works offline; nothing is
+     uploaded. The page asks the browser to switch off its voice processing: an automatic volume control would hide the
+     decay. Open it from the file manager in Chrome or Firefox; inside Jupyter it gets no microphone. -->
+<link rel="stylesheet" href="../../slides/lib/fonts/fonts.css">
+<style>
+body { max-width: 760px; margin: 48px auto; padding: 0 20px; background: #fcfcfb; color: #1d2433;
+  font: 19px/1.45 "Source Sans 3", system-ui, sans-serif; }
+h1 { font-size: 1.9em; margin: 0 0 0.3em; }
+.card { background: #fff; border: 1px solid #e1e0d9; border-radius: 12px; padding: 18px 24px; margin: 18px 0; }
+button, .file { font: inherit; font-weight: 600; padding: 8px 18px; border-radius: 999px; border: 1px solid #c3c2b7;
+  background: #fff; color: #1d2433; cursor: pointer; display: inline-block; }
+button:disabled { color: #898781; cursor: default; }
+.file input { display: none; }
+.muted { color: #52514e; font-size: 0.85em; }
+canvas { width: 100%; height: 150px; display: block; }
+a { color: #2a78d6; font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Record a tuning fork</h1>
+<p>In a quiet room. First hold the prongs 2 to 3 cm from the microphone, then strike the fork there.</p>
+
+<div class="card">
+  <button id="record">● Record 12 seconds</button>
+  <span id="state" class="muted">Press, strike the fork, hold still.</span>
+</div>
+<div class="card">
+  <label class="file">Open a phone recording<input id="file" type="file" accept="audio/*,video/mp4,.m4a"></label>
+  <span class="muted">m4a, mp3, ogg or wav: it becomes a WAV file.</span>
+</div>
+<div class="card" id="result" hidden>
+  <canvas id="wave" width="1400" height="300"></canvas>
+  <p><audio id="player" controls></audio></p>
+  <p style="margin-bottom: 0;"><a id="save" download="recording.wav">Save recording.wav</a>
+    <span class="muted">next to the notebook, and write its name into section 1.</span></p>
+</div>
+
+<script>
+const seconds = 12;
+const element = id => document.getElementById(id);
+
+async function record() {
+  const button = element('record'), state = element('state');
+  button.disabled = true;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: {
+      echoCancellation: false, noiseSuppression: false, autoGainControl: false, channelCount: 1 } });
+    const setting = stream.getAudioTracks()[0].getSettings();
+    const working = [['autoGainControl', 'automatic volume'], ['noiseSuppression', 'noise suppression'],
+                     ['echoCancellation', 'echo cancellation']].filter(([key]) => setting[key]).map(([, name]) => name);
+    const context = new AudioContext();
+    const source = context.createMediaStreamSource(stream);
+    const tap = context.createScriptProcessor(4096, 1, 1);      // hands over the samples as they are
+    const parts = [];
+    tap.onaudioprocess = event => parts.push(new Float32Array(event.inputBuffer.getChannelData(0)));
+    source.connect(tap);
+    tap.connect(context.destination);
+    for (let left = seconds; left > 0; left--) {
+      state.textContent = 'Recording: ' + left + ' s';
+      await new Promise(done => setTimeout(done, 1000));
+    }
+    source.disconnect();
+    tap.disconnect();
+    stream.getTracks().forEach(track => track.stop());
+    const samples = new Float32Array(parts.reduce((n, part) => n + part.length, 0));
+    let n = 0;
+    for (const part of parts) { samples.set(part, n); n += part.length; }
+    const rate = context.sampleRate;
+    await context.close();
+    show(samples, rate);
+    state.textContent = working.length ? 'Careful, this browser did not switch off: ' + working.join(', ') + '. The decay may be wrong.'
+                                       : 'Done. Press again for another recording.';
+  } catch (error) {
+    state.textContent = 'No recording: ' + error.message;
+  }
+  button.disabled = false;
+}
+
+async function open(file) {
+  const context = new AudioContext();
+  try {
+    const sound = await context.decodeAudioData(await file.arrayBuffer());
+    show(sound.getChannelData(0), sound.sampleRate);
+  } catch (error) {
+    element('state').textContent = 'This browser cannot read ' + file.name + '.';
+  }
+  await context.close();
+}
+
+function wav(samples, rate) {                                   // 16 bit, one channel
+  const data = new DataView(new ArrayBuffer(44 + 2*samples.length));
+  const text = (at, s) => { for (let i = 0; i < s.length; i++) data.setUint8(at + i, s.charCodeAt(i)); };
+  text(0, 'RIFF'); data.setUint32(4, 36 + 2*samples.length, true); text(8, 'WAVEfmt ');
+  data.setUint32(16, 16, true); data.setUint16(20, 1, true); data.setUint16(22, 1, true);
+  data.setUint32(24, rate, true); data.setUint32(28, 2*rate, true);
+  data.setUint16(32, 2, true); data.setUint16(34, 16, true);
+  text(36, 'data'); data.setUint32(40, 2*samples.length, true);
+  let peak = 1e-9;
+  for (const x of samples) peak = Math.max(peak, Math.abs(x));
+  samples.forEach((x, i) => data.setInt16(44 + 2*i, Math.round(0.9*32767*x/peak), true));
+  return new Blob([data], { type: 'audio/wav' });
+}
+
+function show(samples, rate) {
+  element('result').hidden = false;
+  const blob = wav(samples, rate), url = URL.createObjectURL(blob);
+  element('player').src = element('save').href = url;
+  const canvas = element('wave'), pen = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
+  pen.clearRect(0, 0, w, h);
+  pen.fillStyle = '#2a78d6';
+  let peak = 1e-9;
+  for (const x of samples) peak = Math.max(peak, Math.abs(x));
+  const step = samples.length/w;
+  for (let i = 0; i < w; i++) {
+    let high = 0;
+    for (let j = Math.floor(i*step); j < (i + 1)*step && j < samples.length; j++) high = Math.max(high, Math.abs(samples[j]));
+    pen.fillRect(i, h/2 - high/peak*h/2, 1, Math.max(1, high/peak*h));
+  }
+}
+
+element('record').onclick = record;
+element('file').onchange = event => event.target.files[0] && open(event.target.files[0]);
+</script>
+</body>
+</html>
